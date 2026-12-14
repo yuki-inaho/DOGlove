@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{sea}{HTML}{006961}
+\definecolor{navy}{HTML}{14324B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.18}
+\newcommand{\topic}[2]{{\sffamily\color{sea}DOGlove\quad /\quad #1\hfill DESIGN NOTES\par}
+{\color{sea}\hrule}\vspace{5mm}{\sffamily\bfseries\color{navy}\LARGE #2\par}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+\topic{01}{指の運動と反力の定義}
+\textbf{設計上の問い}\quad
+サーボが一つの指に、ある姿勢で何 N の抵抗を返せるか。
+答えには力を測る方向と、動かしてよい関節の指定が要る。
+以下は装着者から見た仮想壁の設計モデルである。長さ m、時間 s、角度 rad、
+力 N、トルク N m を用いる。添字を省いた式は各指に適用する。
+
+\subt{掌から先端まで}
+指の集合を $I\subseteq\{0,1,2,3,4\}$ とし、0 が親指。
+一指の関節数は $d=4+\mathbf1_{0\text{番指}}$。
+掌を固定し、近位から関節角を $q\in\mathbb R^d$ とする。
+各関節の固定並進 $a_j$、固定回転 $R_j$、局所単位軸 $u_j$、
+末端の局所位置 $b$ を与える。軸は各リンク原点を通る。
+\[
+ H_j=\begin{pmatrix}R_j\exp([u_j]_\times q_j)&a_j\\0&1\end{pmatrix},
+ \qquad \binom{p}{1}=H_1\cdots H_d\binom{b}{1}.
+\]
+$[u]_\times v=u\times v$。掌座標系での関節中心を $o_j$、軸を $z_j$ とすると、
+$J_j=z_j\times(p-o_j)$ がヤコビ行列 $J$ の第 $j$ 列であり、$\dot p=J\dot q$。
+
+\subt{片側拘束と仮想仕事}
+壁上の一点 $p_0$ と、壁の内部に向く単位法線 $n$ を固定する。
+侵入量 $x=n^T(p-p_0)$ は外側で負、侵入速度は $v=n^TJ\dot q$。
+抵抗の大きさ $F\ge0$ に対し、壁から指への力は $-Fn$。仕事率を一致させると
+\[
+ \tau_*=-J^TnF,\qquad \tau_*^T\dot q=-Fv .
+\]
+屈曲軸の単位座標ベクトルを $e$ とする。駆動できるのは $e\tau$ のみ。
+他軸固定の試験で $h=n^TJe$ と置けば $\tau=-hF$。
+$h$ は符号付きの腕長である。$h=0$ ならこの試験で力を逆算できない。
+自由な他軸に残る要求 $(1_d-ee^T)\tau_*$（$1_d$ は単位行列）は
+一軸では発生できない。以下の N 表示はこの拘束試験での等価値である。
+
+\newpage
+\topic{02}{二本の索が伝えるトルク}
+\subt{回転の向きと張力差}
+出力軸角 $\theta$ と指側屈曲角 $q_b=e^Tq$ は、同じ屈曲に対し正とする。
+有効半径をサーボ側 $r_s>0$、指側 $r_f>0$ とし、巻層変化を無視。
+索 A が屈曲を担う。変位差 $y=r_s\theta-r_f q_b$、中立時の伸び $s_0\ge0$、
+各索のばね定数 $k_c>0$ (N/m)、$\pos{z}=\max(0,z)$ とする。
+\[
+ T_A=k_c\pos{s_0+y},\quad T_B=k_c\pos{s_0-y},\quad
+ D=T_A-T_B,\quad \tau_c=r_fD.
+\]
+両側が張る $|y|<s_0$ で $D=2k_cy$。片側が緩むと傾きは半分になる。
+軸を固定したとき指から見た接線剛性は両側張りで $2k_cr_f^2$。
+中立ではトルクが零でも各索に $k_cs_0$ が残る。
+
+\subt{動的な整合性を検算する}
+他軸を拘束し、重力を補償した試験を考える。慣性 $M_s,M_f>0$ (kg m$^2$)、
+粘性 $b_s,b_f\ge0$ (N m s/rad)、入力トルク $u$、人からのトルク $w$ を与える。
+\begin{align*}
+ M_s\ddot\theta &=u-b_s\dot\theta-r_sD, &
+ M_f\ddot q_b &=w-b_f\dot q_b+r_fD .\\
+ U_c&=\tfrac12k_c(\pos{s_0+y}^2+\pos{s_0-y}^2), &
+ \dot U_c&=D\dot y .
+\end{align*}
+初期角と角速度を四つ指定する。区分連続で有界な入力なら正部関数が
+リプシッツ連続なので解は一意。運動エネルギーと $U_c$ の和 $E$ は
+\[
+ \dot E=u\dot\theta+w\dot q_b-b_s\dot\theta^2-b_f\dot q_b^2 .
+\]
+これは駆動側からのエネルギー注入を許す。制御器の安定性を主張しない。
+
+\subt{準静的な設計近似}
+張った非伸縮極限では $\theta=G q_b+\mathrm{const.}$、$G=r_f/r_s$。
+理想的な仕事率保存からトルク倍率も $G$。計算用に出力軸の許容値
+$L>0$ と実測に基づく低減係数 $0<\eta\le1$ を置き、利用可能量を
+$C=\eta GL$ とする。これは選定用の包絡であり、逆駆動時の摩擦モデルではない。
+上の動力学に同じ損失を重ねて加えない。
+
+\newpage
+\topic{03}{押し込み、解放、飽和}
+\subt{仮想壁の構成則}
+静止した壁と局所的に一定な $a=|h|>0$ を仮定する。
+$K\ge0$ (N/m)、$B\ge0$ (N s/m)、$P=C/a$ (N)、
+$S(z)=\min(P,\pos{z})$ とおく。初期状態は無効。
+校正済み、有効な同期データ、明示許可、故障なしの全条件で $g=1$ とする。
+\[
+ F(x,v,g)=\begin{cases}
+ S(Kx+Bv)&g=1,\ x>0,\\
+ 0&\text{その他}.
+ \end{cases}\qquad
+ \tau=-hF,\qquad |\tau|\le C .
+\]
+離脱時の粘性項がばね力より大きくても吸着しない。
+$|h|$ が測定不確かさ以下なら無効化し、微小な腕長で割らない。
+$-hF/(\eta G)$ は選定上の出力軸換算値であり、電流指令ではない。
+
+\subt{連続時間で検査できること}
+$g=1$ と $P$ を固定する。蓄積量 $U(x)=\int_0^{\pos{x}}S(Ks)\,ds$
+は $K=0$ で零、$K>0$ で侵入量 $P/K$ まで二次、それ以降は線形。
+$S$ の単調性から $x>0$ で
+\[
+ Fv-\dot U=\{S(Kx+Bv)-S(Kx)\}v\ge0 .
+\]
+外側では両辺零。従って区間内で装置が指へする仕事は初期蓄積量以下。
+途中で壁を動かす、上限や剛性を上げる、押し込んだまま再許可する場合には
+エネルギー収支を改めて検査する。
+
+\subt{標本化で失われる性質}
+周期 $T>0$ で $x_k$ を測り、速度は $(x_k-x_{k-1})/T$、初回は零。
+計算値 $F_k$ を次の更新まで保持する。ばねだけで飽和せず壁内にあるとき、
+$\Delta x=x_{k+1}-x_k$ として
+\[
+ U(x_{k+1})-U(x_k)-F_k\Delta x=\tfrac12 K(\Delta x)^2 .
+\]
+例えば $K=500$、1 mm の移動で差は 0.25 mJ。
+連続時間の不等式をそのまま適用できない。実測時刻で
+$\sum_k -F_k\Delta x_k$ を積算し、遅延、欠測、逆転を含めて確認する。
+実機では指令値の代わりに同期した荷重計の力を使う。
+
+\newpage
+\topic{04}{設計値を変えて再計算する}
+\subt{拘束した一指の例（仮定値）}
+$r_s=r_f=8$ mm、$\eta=0.8$、$L=0.10$ N m、$h=+0.050$ m。
+$K=500$ N/m、$B=2$ N s/m。これより $C=0.08$ N m、$P=1.6$ N。
+2 mm 押し込んで 0.10 m/s で侵入すると、
+\[
+ F=\min(1.6,500\times0.002+2\times0.10)=1.2\ \mathrm N,
+ \quad \tau=-0.060\ \mathrm{N\,m}.
+\]
+指側の張力差は $-0.060/0.008=-7.5$ N。
+両索が張る線形域なら初張力は $|D|/2=3.75$ N を超える必要がある。
+これは静的条件のみ。許容張力や人体への推奨値ではない。
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+変更（各行独立）&上限 N&抵抗 N&指側 N m\\\hline
+基準&1.60&1.20&$-0.060$\\
+$L=0.05$ N m&0.80&0.80&$-0.040$\\
+$r_f=16$ mm&3.20&1.20&$-0.060$\\
+$v=-1$ m/s&1.60&0&0\\
+$g=0$&1.60&0&0\\\hline
+\end{tabular}
+\end{center}
+
+\subt{遠隔入力と振動を区別する}
+論文の荷重表示を $s$ (g) とし、再現用の境界規約として
+$10<s<100$ で振動、$s>50$ で反力を許可する。
+$\lambda=\min(3000,\pos{s})/3000$ とすると比例ゲインは
+$K_{p0}+\lambda(K_{p1}-K_{p0})$。端点は未同定であり、上の $K$ と異なる。
+振動子の相対変位 $z$ は固定台上で $m\ddot z+c\dot z+kz=f(t)$、
+$m,k>0,c\ge0$。駆動力 $f$ と静止初期値を与え、台への反力は
+$-m\ddot z$。周期定常状態では一周期平均が零で、保持力には加算しない。
+
+\subt{適用範囲と出典}
+指別に同じ計算を行う。共有電源や掌の変形を介した結合は含まない。
+Lean 4 は整数化した指令の境界を検査する。実数の力学は本稿の導出による。
+原機の構成は Zhang ほか、DOGlove、arXiv:2502.07730v1、IV–V、
+および yuki-inaho/DOGlove 66c6f6a に基づく。仮想壁は再設計例である。
+\end{document}
