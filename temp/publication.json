@@ -1,0 +1,42 @@
+{
+  "repository": "yuki-inaho/DOGlove",
+  "branch": "docs/reconstruct-haptics",
+  "verified": "git fetch, matching ordered tree IDs and subjects",
+  "commits": [
+    {
+      "local": "8e7ae9743471fc2a4001514974004ad838cf7a28",
+      "sha": "f08a6e2a8dd2f7b96d0d7fc742ca910efa56d415",
+      "tree": "9c184c64bf15479e1bcf78512093812eb8d732f3"
+    },
+    {
+      "local": "00d9032c3b7d37acbdc5d8687bf366697699ddaa",
+      "sha": "b85208f0e17ba30a5a08a40879c932bf71a10226",
+      "tree": "ac37e1f4373ba1c8bba12bc90fe0055a3a9e71f6"
+    },
+    {
+      "local": "f590e085e584e30b72295aa3b1e6878cf242ccec",
+      "sha": "f88d3ee37318198bda70f1444bff310bbd2b75d8",
+      "tree": "fb4e674616767e0d59b200952aa52358f0642241"
+    },
+    {
+      "local": "6c6eed5a654f46d205978ae319d204d7b2bf2d52",
+      "sha": "1a71ad3c11a7af605a4d04130819b5fbe688d582",
+      "tree": "aece69089292c433b9ffcf54dce3b4eda0f115ef"
+    },
+    {
+      "local": "67921bc47eee6e131bfeba2b542c167542bc2112",
+      "sha": "1e3def8ca910bca0a41797b5e14bab3066e11411",
+      "tree": "69abac0f4148a075527ce241e0f9499a3d146306"
+    },
+    {
+      "local": "f6369eba72a6262779d5d0126ad77e149c34089d",
+      "sha": "f0e6b6a68bade770ea4e1d1ecd372ef611db5b93",
+      "tree": "001bfbbd5efe00e87c528ee2e58f43a28c9940da"
+    },
+    {
+      "local": "fb835ba8f20a4d97d79679dd7c84f8a8ed49f241",
+      "sha": "230e7dcefd6c6b103a94b6d8abdeba450f4a2d03",
+      "tree": "888bc0f73cad6aeea2b59e453c00bce960c91177"
+    }
+  ]
+}
