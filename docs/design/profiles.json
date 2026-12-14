@@ -1,0 +1,7 @@
+{
+  "motors": {
+    "A": {"limit": 0.10, "radius": 0.008, "joint_radius": 0.008, "efficiency": 0.8},
+    "B": {"limit": 0.05, "radius": 0.008, "joint_radius": 0.008, "efficiency": 0.8}
+  },
+  "fingers": {"thumb":"A", "index":"A", "middle":"A", "ring":"B", "pinky":"B"}
+}

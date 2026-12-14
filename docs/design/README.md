@@ -115,3 +115,24 @@ stop_code と restart は受信済みの波形番号と残時間から次の1回
 ### 一括検査
 
 リポジトリ直下で `bash docs/design/rebuild.sh` を実行する。uv、Lean 4.19.0、SolidCraft CLI 0.64.0、XeLaTeX、上記フォント、Poppler の pdftotext を使用する。Pythonの依存はuvで解決する。STEPは同版でのバイト一致、PDFは抽出文字列の一致を調べる。版を変える際は差分の由来を確認する。CADは[検査用入力](../../skills/doglove-solidcraft/plate.json)を使う。
+
+## 動作を再現する
+
+[動画](demo.mp4) · [フレーム別数値](demo.csv) · [指ごとの駆動設定](profiles.json) · [生成器](demo.py) · [初版の再査読](review.md)
+
+Linuxで uv、EGL（または利用できるMuJoCoの描画環境）、ffmpeg（libx264）、ffprobe、Noto Sans CJK JP のRegular/Bold TTCが必要。相対パスはリポジトリ直下基準。出力先は毎回新しい名前にする。
+
+```sh
+bash docs/design/motion.sh /tmp/full-hand
+bash docs/design/motion.sh /tmp/pair --fingers thumb ring --focus ring --fps 12
+bash docs/design/motion.sh
+```
+
+最後の引数なし実行は二指版を一時生成し、同梱の五指版とともに復号・数値検査する。
+0〜4秒は全選択指の屈曲3軸を動かす。4秒以降は着目指の根元屈曲だけを動かす。壁に接する角度は原本の座標で−0.38 rad。前半のCSVでは壁に関する列を空欄として、未計算と零を区別する。後半は押し込み量を最大4 mmとし、戻る途中も同じ壁を使う。腕長は姿勢ごとに計算し、画面の抵抗は指先法線方向の大きさ。波形は実測値ではない。
+
+### 指や駆動源を変える
+
+[設定](profiles.json) を複製して --profiles で渡す。motors には機種名をキーに、出力軸の使用上限 limit（N m）、出力側 radius と関節側 joint_radius（m）、低減係数 efficiency（0超1以下）を指定する。fingers は物理名から機種名への対応。A/B は実測前の比較仮説。--fingers で部分集合を指定し、--focus もその中から選ぶ。着目指だけに反力を計算し、その機種と上限を半減させた仮想機種を比較する。フレームレート12/24/30の選択は差分速度にも影響する。新しい形状には関節名、軸、先端点、基準姿勢の定義が別途必要。
+
+CSVの time_s は指定時刻、q_rad は根元角、px_m〜pz_m はMuJoCo世界座標、x_m は符号付き侵入量、speed_m_s はその後退差分、h_m は符号付き腕長。cap_N は力上限、force_N と half_N は抵抗、torque_Nm は関節座標の符号を含む。画面の侵入量は負の値を零表示する。映像は順運動学を描いたもので、接触ソルバ、関節制限、人体との干渉や滑りは扱わない。
