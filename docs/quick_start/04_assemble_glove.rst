@@ -1,4 +1,6 @@
-# Glove Assembly
+Glove Assembly
+==============
+
 1. Prepare the cables
 ./cable.mp4
 

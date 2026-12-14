@@ -54,5 +54,6 @@ chapters/getting_started
 chapters/the_hardware
 chapters/the_firmware
 chapters/the_software
+quick_start/04_assemble_glove
 design/README
 ```

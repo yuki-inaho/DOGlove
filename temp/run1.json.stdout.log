@@ -1,0 +1,7 @@
+31 subsets, 2 poses: all retained tips agree within 1e-10 m
+'Glove.bounded' depends on axioms: [propext]
+'Glove.no_pull' depends on axioms: [propext, Quot.sound]
+'Glove.retained' depends on axioms: [propext]
+'Glove.more_capacity' depends on axioms: [propext, Quot.sound]
+14 and 18 mm pass, 2537.713279 mm³ each. Swapped file rejected.
+STEP bytes, PDF text and Sphinx build verified

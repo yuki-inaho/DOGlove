@@ -1,0 +1,171 @@
+{
+  "schema": "completion-state/1",
+  "task_id": "doglove",
+  "policy_sha256": "242cd75869c1966458c9f4270604bf5814a4ab41e587a328a964ba023d25d3e9",
+  "workdoc": {
+    "path": "temp/workdoc_Dec14-2026_haptics.md",
+    "sha256": "4b57cc5d0cbb9678def7ea1a805a2b4256fbd7ef209137ce8e1a1934284c0c0e"
+  },
+  "pending_work": [
+    "push"
+  ],
+  "blocking_issues": [
+    "GitHub reauthentication required"
+  ],
+  "dod_evidence": {
+    "DOD-1": [
+      {
+        "path": "temp/run1.json.stdout.log",
+        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+      },
+      {
+        "path": "temp/run1.json.stderr.log",
+        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+      }
+    ],
+    "DOD-2": [
+      {
+        "path": "temp/run1.json.stdout.log",
+        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+      },
+      {
+        "path": "temp/run1.json.stderr.log",
+        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+      }
+    ],
+    "DOD-3": [
+      {
+        "path": "temp/run1.json.stdout.log",
+        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+      },
+      {
+        "path": "temp/run1.json.stderr.log",
+        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+      }
+    ],
+    "DOD-4": [
+      {
+        "path": "temp/run1.json.stdout.log",
+        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+      },
+      {
+        "path": "temp/run1.json.stderr.log",
+        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "docs/design/README.md",
+      "sha256": "b8c905a4e7f0b2c7885af38b67bf4e2589a786d08f3de4f637381aa9c29748d1",
+      "id": "README.md",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/model.py",
+      "sha256": "384e99ea46b8b583beb787575b05b5bd502f16798ee263b33cd663fe480c98f4",
+      "id": "model.py",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/model.tex",
+      "sha256": "7fe00bf14a3fcfb310cc6f6ed08a89dc7e7c1a7082ac944e675e2d40384e8ab1",
+      "id": "model.tex",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/model.pdf",
+      "sha256": "40d0d6a61414d9cd1cbb9ccd31530e141e095ef36ccf2d90ef27ce10d808abe8",
+      "id": "model.pdf",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/Glove.lean",
+      "sha256": "7388c61f37afc197b782196fa9dcd4934cd6ce8c35581ac955ebbf9e5f2bdae1",
+      "id": "Glove.lean",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    },
+    {
+      "path": "skills/doglove-solidcraft/SKILL.md",
+      "sha256": "60aac2f55da8a1adcb561a819a64e9084e2f19769314fcb355dcfdcf0fa045d4",
+      "id": "skills/doglove-solidcraft/SKILL.md",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/run1.json.stdout.log",
+          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        },
+        {
+          "path": "temp/run1.json.stderr.log",
+          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "rebuild",
+      "path": "temp/run1.json",
+      "sha256": "a38a67b074ef7acd14e1a73aa26a51a732d72e81de6a04287f5930475139487f"
+    }
+  ],
+  "control": {
+    "user_instruction": {
+      "intent": "continue",
+      "origin": "human_user_message",
+      "source_ref": "U2-branch-commit-push"
+    },
+    "tool_events": [],
+    "same_action_retry_authorized": false
+  }
+}

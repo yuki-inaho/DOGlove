@@ -83,4 +83,23 @@ example : force .ready ⟨2000, -1000000, 500, 2, 1600000⟩ = 0 := by decide
 #print axioms no_pull
 #print axioms retained
 #print axioms more_capacity
+/-- Decision on one firmware scan after reception, before counter reload.
+    A counter expiration can start another pulse without a new packet. -/
+inductive Pulse where
+  | stop | play | wait
+  deriving DecidableEq, Repr
+
+def scan (wave ticks : Nat) : Pulse :=
+  if 0 < wave ∧ wave < 124 then
+    if ticks = 0 then .play else .wait
+  else .stop
+
+theorem stop_code (ticks : Nat) : scan 222 ticks = .stop := by
+  simp [scan]
+
+theorem restart (wave : Nat) (h : 1 ≤ wave ∧ wave ≤ 123) :
+    scan wave 0 = .play := by
+  have h' : 0 < wave ∧ wave < 124 := by omega
+  simp [scan, h']
+
 end Glove
