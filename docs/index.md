@@ -31,6 +31,7 @@ For experienced developers, we also highlight the key steps below👇:
 
 
 ## Customizing
+[一指からの再設計と反力モデル（日本語）](design/README.md)
 
 Want to customize your DOGlove, explore the key design ideas, or contribute to the project?  
 Check out the following sections for more details!
