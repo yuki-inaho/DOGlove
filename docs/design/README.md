@@ -2,7 +2,7 @@
 
 最初に人差指を一つだけ作り、外骨格の先端がどこに動き、どの方向にだけ力を返せるかを決める。次に他の指を追加する。五指で測る角度は21個だが、持続的な反力を作る独立な入力は5個。指先で任意の三次元力を指定することはできない。
 
-[反力の導出と計算例](model.pdf) · [TeX](model.tex) · [Lean 4](Glove.lean) · [計算器](model.py) · [CAD入力](../../skills/doglove-solidcraft/plate.json) · [CAD検査](../../skills/doglove-solidcraft/verify.py)
+[反力の導出と計算例](model.pdf) · [TeX](model.tex) · [機構のLean 4](Mechanism.lean) · [指令のLean 4](Glove.lean) · [左右比較](mirror.mp4) · [計算器](model.py) · [CAD入力](../../skills/doglove-solidcraft/plate.json) · [CAD検査](../../skills/doglove-solidcraft/verify.py)
 
 CAD手順はリポジトリ直下の `skills/doglove-solidcraft/SKILL.md` を参照。
 
@@ -87,7 +87,7 @@ M288のXLをM077に置換すると、直結では論文IVの停止トルク目�
 ## 数式と証明の再検査
 
 Lean 4.19.0 の標準ライブラリのみで `lean docs/design/Glove.lean` を実行する。
-PDF 3頁の式を、変位 µm、速度 µm/s、力 µN、整数の K,B で表す。負の整数を自然数に写すと零になる。
+PDF 5頁の式を、変位 µm、速度 µm/s、力 µN、整数の K,B で表す。負の整数を自然数に写すと零になる。
 bounded と more_capacity は飽和上限と上限変更時の単調性、outside と no_pull は非接触と引張り禁止、
 invalid_stops、latched、reset_disarms は故障時の指令と復帰条件、removed と retained は物理IDを維持した選択を扱う。
 healthy は校正・鮮度を含む外部判定、arm は明示許可イベント。毎周期 advance の結果で force を評価する。共有電源の干渉や数値丸めは証明対象外。
@@ -114,7 +114,7 @@ stop_code と restart は受信済みの波形番号と残時間から次の1回
 
 ### 一括検査
 
-リポジトリ直下で `bash docs/design/rebuild.sh` を実行する。uv、Lean 4.19.0、SolidCraft CLI 0.64.0、XeLaTeX、上記フォント、Poppler の pdftotext を使用する。Pythonの依存はuvで解決する。STEPは同版でのバイト一致、PDFは抽出文字列の一致を調べる。版を変える際は差分の由来を確認する。CADは[検査用入力](../../skills/doglove-solidcraft/plate.json)を使う。
+リポジトリ直下で `bash docs/design/rebuild.sh` を実行する。uv、Lean 4.19.0、SolidCraft CLI 0.64.0、XeLaTeX、上記フォント、Poppler の pdftotext と pdftoppm を使用する。Pythonの依存はuvで解決する。STEPは同版でのバイト一致、PDFは抽出文字列と各頁の描画結果の一致を調べる。版を変える際は差分の由来を確認する。CADは[検査用入力](../../skills/doglove-solidcraft/plate.json)を使う。
 
 ## 動作を再現する
 
@@ -136,3 +136,30 @@ bash docs/design/motion.sh
 [設定](profiles.json) を複製して --profiles で渡す。motors には機種名をキーに、出力軸の使用上限 limit（N m）、出力側 radius と関節側 joint_radius（m）、低減係数 efficiency（0超1以下）を指定する。fingers は物理名から機種名への対応。A/B は実測前の比較仮説。--fingers で部分集合を指定し、--focus もその中から選ぶ。着目指だけに反力を計算し、その機種と上限を半減させた仮想機種を比較する。フレームレート12/24/30の選択は差分速度にも影響する。新しい形状には関節名、軸、先端点、基準姿勢の定義が別途必要。
 
 CSVの time_s は指定時刻、q_rad は根元角、px_m〜pz_m はMuJoCo世界座標、x_m は符号付き侵入量、speed_m_s はその後退差分、h_m は符号付き腕長。cap_N は力上限、force_N と half_N は抵抗、torque_Nm は関節座標の符号を含む。画面の侵入量は負の値を零表示する。映像は順運動学を描いたもので、接触ソルバ、関節制限、人体との干渉や滑りは扱わない。
+
+## ADR 07　部品の組合せと成立する機能を分ける（提案・形式検査済み）
+
+手の触覚装置を「人の手の接触点に、制御可能な機械刺激を返す装置」として定義する。角度計測は入力の一手段。指の位置だけを送る装置、指腹を振動させる装置、静的な抵抗も返す装置がどこで分岐するかを [Mechanism.lean](Mechanism.lean) に記した。
+
+|階層|持たせる情報|初めて判断できること|
+|---|---|---|
+|Motor → Transmission|使用上限、両側の半径、低減係数|関節に伝えられるトルク上限|
+|Joint|軸の名前、計測経路、駆動の有無、各姿勢での符号付き腕長|各軸の必要トルクを賄えるか|
+|Finger|近位からの関節列、指腹の結合、支持、振動子|角度読取、局所振動、持続抵抗の成立条件|
+|Hand|物理IDごとの指と選択状態、掌の共有|異なる二接点で同じ大きさの力を返せるか|
+|接触課題|接触法線、外力、摩擦、物体上の作用点|上の条件に加え物体が静止できるか。理論書8頁で扱う|
+
+五指を固定長配列だけで扱うと指の削減が配線変更に波及する。このため Hand はIDの型を引数とし、各指の関節数と機種を独立にした。original は Fin 5、two は Fin 2 の具体例。初版の Glove.lean は既存5指の指令層として残した。伝達が複数軸を結ぶ場合、関節上限を独立に比較すると実現不能な組合せまで許すので、理論書2頁の行列に戻る。
+
+実行はリポジトリ直下で `lean docs/design/Mechanism.lean`。13件の機構に関する名前付き定理に加えて鏡映を検証する。理論書9頁の要求0.400 Nでは、左右の治具がともにAなら成立し、片方をBへ替えると不成立。実機の全関節が自由な状態や安定把持を意味しない。
+
+## ADR 08　左右で解剖学的な角度を共有する（提案・実装済み）
+
+左右で配列を逆順にする案では親指と小指が入れ替わる。代わりに物理IDと角度を保持し、座標系を変換する。原形の左右は断定しない。鏡面は世界の Y=0。位置と法線はY成分、回転軸はXとZ成分を反転する。局所四元数は (w,−x,y,−z)、メッシュはYの尺度を反転。これは同梱XMLの回転関節、対角慣性、現行の回転表現に限定した変換で、任意のMJCFの変換器ではない。
+
+```sh
+uv run --no-project python docs/design/model.py --fingers thumb ring --mirror --out /tmp/mirror-pair
+MUJOCO_GL=egl uv run --no-project --with mujoco==3.3.7 --with pillow==11.3.0 python docs/design/mirror.py /tmp/both.mp4 --fingers thumb ring --focus ring
+```
+
+[左右比較動画](mirror.mp4) は原本と鏡映したXMLを別々に読み込んで描画する。左右で同じ角度を入力し、壁も反転する。力ベクトルは鏡像、侵入量・抵抗の大きさ・作用する仕事率は同じ。鏡映の代数はLeanで、実数値は [比較試験](test_motion.py) と [姿勢検査](check_fk.py) で照合する。実機のサーボ指令値を単純に複写してはならない。左右それぞれで治具上の正方向を決め、生角を校正してから共通の関節角へ写す。

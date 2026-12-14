@@ -11,3 +11,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 "${py[@]}" "$base/demo.py" "$work/two" --fingers thumb ring --focus ring --fps 12
 "${py[@]}" "$base/test_motion.py" "$base" "$work/two"
+ffmpeg -v error -xerror -i "$base/mirror.mp4" -f null -
+count=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$base/mirror.mp4")
+test "$count" = 336
+echo 'Mirrored movie: 336 frames decoded'

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 import numpy as np
+from mirror import verify
 from demo import CONTACT, FINGERS, Fixture, HERE, SECONDS, profiles, select
 
 
@@ -51,6 +52,18 @@ class Motion(unittest.TestCase):
                 path.write_text(json.dumps(data))
                 with self.assertRaises(ValueError):
                     profiles(path)
+
+    def test_reflection(self):
+        for name in FINGERS:
+            original = Fixture([name], name)
+            mirror = Fixture([name], name, True)
+            np.testing.assert_allclose(mirror.normal, original.normal*[1,-1,1], atol=1e-10)
+            for a, b in zip(original.samples(self.drives[name], 24),
+                            mirror.samples(self.drives[name], 24), strict=True):
+                verify(a, b)
+            # A wrongly mirrored axis must be observable, even if the point is unchanged.
+            with self.assertRaises(AssertionError):
+                verify(a, dict(b, h_m=-b['h_m']))
 
     def test_encoded(self):
         for folder in FOLDERS:

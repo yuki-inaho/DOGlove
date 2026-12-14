@@ -55,11 +55,11 @@ def trajectory(t, radius):
 
 
 class Fixture:
-    def __init__(self, names, focus):
+    def __init__(self, names, focus, mirror=False):
         if focus not in names:
             raise ValueError('Focus must be a retained finger')
         self.names, self.focus = names, focus
-        tree = reduce_xml(names)
+        tree = reduce_xml(names, mirror)
         texture = tree.find('asset/texture')
         for key in ('rgb1', 'rgb2'):
             texture.set(key, '.07 .15 .22')
