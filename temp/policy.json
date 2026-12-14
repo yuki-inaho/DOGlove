@@ -1,0 +1,42 @@
+{
+  "schema": "completion-policy/1",
+  "task_id": "doglove",
+  "required_dod_ids": [
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5"
+  ],
+  "required_artifacts": [
+    {
+      "id": "README.md",
+      "path": "docs/design/README.md"
+    },
+    {
+      "id": "model.py",
+      "path": "docs/design/model.py"
+    },
+    {
+      "id": "model.tex",
+      "path": "docs/design/model.tex"
+    },
+    {
+      "id": "model.pdf",
+      "path": "docs/design/model.pdf"
+    },
+    {
+      "id": "Glove.lean",
+      "path": "docs/design/Glove.lean"
+    },
+    {
+      "id": "skills/doglove-solidcraft/SKILL.md",
+      "path": "skills/doglove-solidcraft/SKILL.md"
+    }
+  ],
+  "required_checks": [
+    "rebuild"
+  ],
+  "not_before": null,
+  "not_before_instruction_ref": null
+}
