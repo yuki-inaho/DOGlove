@@ -56,4 +56,5 @@ chapters/the_firmware
 chapters/the_software
 quick_start/04_assemble_glove
 design/README
+design/review
 ```

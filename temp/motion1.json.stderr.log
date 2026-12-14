@@ -1,0 +1,7 @@
+WARN `--no-project` was provided, but no project was found
+WARN `--no-project` was provided, but no project was found
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 4.312s
+
+OK

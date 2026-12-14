@@ -1,121 +1,213 @@
 {
   "schema": "completion-state/1",
   "task_id": "doglove",
-  "policy_sha256": "242cd75869c1966458c9f4270604bf5814a4ab41e587a328a964ba023d25d3e9",
+  "policy_sha256": "275cd28c16008d0533fb493501bd4d0b822c4b104cdcfc2bdfa32fbde00e0704",
   "workdoc": {
-    "path": "temp/workdoc_Dec14-2026_haptics.md",
-    "sha256": "4b57cc5d0cbb9678def7ea1a805a2b4256fbd7ef209137ce8e1a1934284c0c0e"
+    "path": "temp/workdoc_Dec14-2026_hand_theory.md",
+    "sha256": "06327d0568e3f98e79524860d0ae3824e58dac5985bdc77a4fc4cfc0a4da5d4b"
   },
-  "pending_work": [
-    "push"
-  ],
-  "blocking_issues": [
-    "GitHub reauthentication required"
-  ],
+  "pending_work": [],
+  "blocking_issues": [],
   "dod_evidence": {
     "DOD-1": [
       {
-        "path": "temp/run1.json.stdout.log",
-        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        "path": "docs/design/review.md",
+        "sha256": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f"
       },
       {
-        "path": "temp/run1.json.stderr.log",
-        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+      },
+      {
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
       }
     ],
     "DOD-2": [
       {
-        "path": "temp/run1.json.stdout.log",
-        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
       },
       {
-        "path": "temp/run1.json.stderr.log",
-        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      },
+      {
+        "path": "temp/motion1.json.stdout.log",
+        "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+      },
+      {
+        "path": "temp/motion1.json.stderr.log",
+        "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
       }
     ],
     "DOD-3": [
       {
-        "path": "temp/run1.json.stdout.log",
-        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
       },
       {
-        "path": "temp/run1.json.stderr.log",
-        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
       }
     ],
     "DOD-4": [
       {
-        "path": "temp/run1.json.stdout.log",
-        "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
       },
       {
-        "path": "temp/run1.json.stderr.log",
-        "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      }
+    ],
+    "DOD-5": [
+      {
+        "path": "temp/publication.json",
+        "sha256": "ec7ed7920c9e9b3c7bbddc69e8db085b673cfc6584b22302a8cd3ea191db3612"
+      }
+    ],
+    "DOD-6": [
+      {
+        "path": "docs/design/review.md",
+        "sha256": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f"
+      }
+    ],
+    "DOD-7": [
+      {
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+      },
+      {
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      }
+    ],
+    "DOD-8": [
+      {
+        "path": "temp/motion1.json.stdout.log",
+        "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+      },
+      {
+        "path": "temp/motion1.json.stderr.log",
+        "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+      }
+    ],
+    "DOD-9": [
+      {
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+      },
+      {
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      }
+    ],
+    "DOD-10": [
+      {
+        "path": "temp/motion1.json.stdout.log",
+        "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+      },
+      {
+        "path": "temp/motion1.json.stderr.log",
+        "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+      }
+    ],
+    "DOD-11": [
+      {
+        "path": "docs/design/review.md",
+        "sha256": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f"
+      },
+      {
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+      },
+      {
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      }
+    ],
+    "DOD-12": [
+      {
+        "path": "temp/full2.json.stdout.log",
+        "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+      },
+      {
+        "path": "temp/full2.json.stderr.log",
+        "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+      },
+      {
+        "path": "temp/motion1.json.stdout.log",
+        "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+      },
+      {
+        "path": "temp/motion1.json.stderr.log",
+        "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
       }
     ]
   },
   "artifacts": [
     {
       "path": "docs/design/README.md",
-      "sha256": "b8c905a4e7f0b2c7885af38b67bf4e2589a786d08f3de4f637381aa9c29748d1",
+      "sha256": "231acbf48ab4a4b6f4d475013dccc44d0c2f17ebe81182bfb89288c38cae6b9a",
       "id": "README.md",
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
         }
       ]
     },
     {
       "path": "docs/design/model.py",
-      "sha256": "384e99ea46b8b583beb787575b05b5bd502f16798ee263b33cd663fe480c98f4",
+      "sha256": "ebec780b831d38b0ded498591957cbcd0f96e94371532f6f3f86242e8a97b65e",
       "id": "model.py",
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
         }
       ]
     },
     {
       "path": "docs/design/model.tex",
-      "sha256": "7fe00bf14a3fcfb310cc6f6ed08a89dc7e7c1a7082ac944e675e2d40384e8ab1",
+      "sha256": "01d6bbd7e46977c5f93fe8d9bdcb60b88163a996aebb3bdc10789daa29263256",
       "id": "model.tex",
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
         }
       ]
     },
     {
       "path": "docs/design/model.pdf",
-      "sha256": "40d0d6a61414d9cd1cbb9ccd31530e141e095ef36ccf2d90ef27ce10d808abe8",
+      "sha256": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b",
       "id": "model.pdf",
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
         }
       ]
     },
@@ -126,12 +218,12 @@
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
         }
       ]
     },
@@ -142,28 +234,161 @@
       "acceptance_status": "accepted",
       "acceptance_evidence": [
         {
-          "path": "temp/run1.json.stdout.log",
-          "sha256": "f0de4cdb8c39235f1f2e6e0a69a443a5e528701a8d81493222b0995ff3b8c111"
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
         },
         {
-          "path": "temp/run1.json.stderr.log",
-          "sha256": "f2f125e213f3ada24a8ac6270fe5b11c8c233e6c2abefa11137cbbef25e2a9db"
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/review.md",
+      "sha256": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f",
+      "id": "review.md",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+        },
+        {
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/demo.py",
+      "sha256": "fff3ec366721c25c54547ebb2a4713b58d14e0f2a3bc7e2fb6278ed45e49efd5",
+      "id": "demo.py",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/demo.mp4",
+      "sha256": "e2d175e4cdf72348b6d734eddfca09b4a236ffee7de951f3f5b171d3620feca3",
+      "id": "demo.mp4",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/demo.csv",
+      "sha256": "61c79e62fef9ed5ed3b5561ffa9f2c7d9179cb48b745e5e0b52dc19f53ee840b",
+      "id": "demo.csv",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/Mechanism.lean",
+      "sha256": "3934b182e057339e0073a79dc36ce53f2c29fe3fed239d2f9b7280b10336f113",
+      "id": "Mechanism.lean",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/full2.json.stdout.log",
+          "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+        },
+        {
+          "path": "temp/full2.json.stderr.log",
+          "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/profiles.json",
+      "sha256": "efa27b8121e61d0bd2bcb2ea8233a900b8f7c6293129bd9b33f724a61fac2481",
+      "id": "profiles.json",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/test_motion.py",
+      "sha256": "6b91f7b4c5b43844593458b26ed33c4e696ddebddb9ab1c70df0db2ebe2d2fa2",
+      "id": "test_motion.py",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/mirror.mp4",
+      "sha256": "fef6da5a42b88d802b5293b022d24555259def9a6c9b222c2351f83e4e8d0ed9",
+      "id": "mirror.mp4",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/motion1.json.stdout.log",
+          "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+        },
+        {
+          "path": "temp/motion1.json.stderr.log",
+          "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
         }
       ]
     }
   ],
   "checks": [
     {
+      "id": "motion",
+      "path": "temp/motion1.json",
+      "sha256": "99a9bee9ca9a284936a775f8c0ecffd9fa4f980d8e2f832f9afe388e6f143655"
+    },
+    {
       "id": "rebuild",
-      "path": "temp/run1.json",
-      "sha256": "a38a67b074ef7acd14e1a73aa26a51a732d72e81de6a04287f5930475139487f"
+      "path": "temp/full2.json",
+      "sha256": "9562736ed8422efd079922ab5de684c7494b6c6bab0b21b06be4c1c6415f4f0f"
     }
   ],
   "control": {
     "user_instruction": {
       "intent": "continue",
       "origin": "human_user_message",
-      "source_ref": "U2-branch-commit-push"
+      "source_ref": "U9-mirror-and-U8-complete"
     },
     "tool_events": [],
     "same_action_retry_authorized": false

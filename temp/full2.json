@@ -1,0 +1,88 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "rebuild",
+  "argv": [
+    "bash",
+    "docs/design/rebuild.sh"
+  ],
+  "cwd": "/workspace/scratch/44660e363934/glove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-14T07:50:33.058282+00:00",
+  "finished_at_utc": "2026-12-14T07:50:58.761119+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/44660e363934/glove/temp/full2.json.stdout.log",
+    "bytes": 776,
+    "sha256": "c47eb1bb5e4b99e103af124c2c10b3c7484322135ed0648308380e93a68755f2"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/44660e363934/glove/temp/full2.json.stderr.log",
+    "bytes": 338,
+    "sha256": "ee3a4d98675aeb07eb2c19151baf60365caa55406633f0be771176a54464a076"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/README.md",
+      "bytes": 21824,
+      "sha256": "231acbf48ab4a4b6f4d475013dccc44d0c2f17ebe81182bfb89288c38cae6b9a"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/review.md",
+      "bytes": 4451,
+      "sha256": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/Glove.lean",
+      "bytes": 3304,
+      "sha256": "7388c61f37afc197b782196fa9dcd4934cd6ce8c35581ac955ebbf9e5f2bdae1"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/Mechanism.lean",
+      "bytes": 9757,
+      "sha256": "3934b182e057339e0073a79dc36ce53f2c29fe3fed239d2f9b7280b10336f113"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/model.tex",
+      "bytes": 25208,
+      "sha256": "01d6bbd7e46977c5f93fe8d9bdcb60b88163a996aebb3bdc10789daa29263256"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/model.pdf",
+      "bytes": 269436,
+      "sha256": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/model.py",
+      "bytes": 4908,
+      "sha256": "ebec780b831d38b0ded498591957cbcd0f96e94371532f6f3f86242e8a97b65e"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/check_fk.py",
+      "bytes": 2190,
+      "sha256": "a4cbed404bd57b295cd4ddc133345ba0068b6cc479e3fdb8b1535379c41ba2a4"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/rebuild.sh",
+      "bytes": 1367,
+      "sha256": "2f6fc39498b9f6e9f2170c1685165e23ce929c5c0e304b5d18fa95e9ec77fe65"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/skills/doglove-solidcraft/verify.py",
+      "bytes": 2816,
+      "sha256": "8d4a9437b6575e722486a1f56e1e83eea009a30f1679166d2f05d6c4fe7d9940"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/index.md",
+      "bytes": 2206,
+      "sha256": "4cc0fc465ebcc9a9ff62592bf895016af637fe813f18dafb8bf4301b7b56a2cf"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

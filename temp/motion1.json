@@ -1,0 +1,78 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "motion",
+  "argv": [
+    "bash",
+    "docs/design/motion.sh"
+  ],
+  "cwd": "/workspace/scratch/44660e363934/glove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-14T07:49:51.097925+00:00",
+  "finished_at_utc": "2026-12-14T07:50:19.299936+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/44660e363934/glove/temp/motion1.json.stdout.log",
+    "bytes": 136,
+    "sha256": "5d18cc0a601999336a569833ef710eb51744193cd25a17d5f2d677b6d33bbb2d"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/44660e363934/glove/temp/motion1.json.stderr.log",
+    "bytes": 221,
+    "sha256": "08314bdca1ab5a3d16ccef1d2ecc70836483843d979fcb7645f0a7f1e9200bfd"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/demo.py",
+      "bytes": 11566,
+      "sha256": "fff3ec366721c25c54547ebb2a4713b58d14e0f2a3bc7e2fb6278ed45e49efd5"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/demo.csv",
+      "bytes": 64980,
+      "sha256": "61c79e62fef9ed5ed3b5561ffa9f2c7d9179cb48b745e5e0b52dc19f53ee840b"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/demo.mp4",
+      "bytes": 722623,
+      "sha256": "e2d175e4cdf72348b6d734eddfca09b4a236ffee7de951f3f5b171d3620feca3"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/mirror.py",
+      "bytes": 4192,
+      "sha256": "fcc3e9033d74a5733412cd40960af2a7c27c8e1dbc5da5982f6a39266b59be28"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/mirror.mp4",
+      "bytes": 476800,
+      "sha256": "fef6da5a42b88d802b5293b022d24555259def9a6c9b222c2351f83e4e8d0ed9"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/motion.sh",
+      "bytes": 720,
+      "sha256": "3667f156792fc59587b3787a5365ca443f17bf9c4e968e74bb12bec962e4a3a6"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/test_motion.py",
+      "bytes": 4460,
+      "sha256": "6b91f7b4c5b43844593458b26ed33c4e696ddebddb9ab1c70df0db2ebe2d2fa2"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/profiles.json",
+      "bytes": 271,
+      "sha256": "efa27b8121e61d0bd2bcb2ea8233a900b8f7c6293129bd9b33f724a61fac2481"
+    },
+    {
+      "path": "/workspace/scratch/44660e363934/glove/docs/design/model.py",
+      "bytes": 4908,
+      "sha256": "ebec780b831d38b0ded498591957cbcd0f96e94371532f6f3f86242e8a97b65e"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

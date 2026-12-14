@@ -1,0 +1,12 @@
+31 subsets x 2 poses: original and mirrored tips, anchors, axes and double reflection pass
+'Glove.bounded' depends on axioms: [propext]
+'Glove.no_pull' depends on axioms: [propext, Quot.sound]
+'Glove.retained' depends on axioms: [propext]
+'Glove.more_capacity' depends on axioms: [propext, Quot.sound]
+'Mechanism.virtual_work' depends on axioms: [propext]
+'Mechanism.free_axis_blocks' depends on axioms: [propext]
+'Mechanism.twenty_one' depends on axioms: [propext]
+'Mechanism.balanced_pair' depends on axioms: [propext, Quot.sound]
+'Mechanism.replaced_motor_breaks_pair' depends on axioms: [propext]
+'Reflection.same_arm' depends on axioms: [propext, Quot.sound]
+14 and 18 mm pass, 2537.713279 mm³ each. Swapped file rejected.

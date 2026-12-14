@@ -1,51 +1,34 @@
 {
   "schema": "completion-decision/1",
   "task_id": "doglove",
-  "evaluated_at": "2026-12-14T07:10:20.842699+00:00",
+  "evaluated_at": "2026-12-14T07:51:13.752858+00:00",
   "not_before": null,
-  "decision": "continue_work",
-  "completion_allowed": false,
+  "decision": "complete",
+  "completion_allowed": true,
   "halt_required": false,
-  "reason_codes": [
-    "BLOCKING_ISSUES",
-    "DOD_EVIDENCE_MISSING",
-    "DOD_INCOMPLETE",
-    "PENDING_WORK"
-  ],
-  "issues": [
-    {
-      "code": "DOD_INCOMPLETE",
-      "detail": "DOD-5"
-    },
-    {
-      "code": "PENDING_WORK",
-      "detail": "1 items remain"
-    },
-    {
-      "code": "BLOCKING_ISSUES",
-      "detail": "1 items remain"
-    },
-    {
-      "code": "DOD_EVIDENCE_MISSING",
-      "detail": "DOD-5"
-    }
-  ],
+  "reason_codes": [],
+  "issues": [],
   "workdoc": {
-    "work_checks_total": 28,
-    "work_checks_done": 28,
+    "work_checks_total": 24,
+    "work_checks_done": 24,
     "unchecked_work": [],
-    "dod_checks_total": 5,
-    "dod_checks_done": 4,
+    "dod_checks_total": 12,
+    "dod_checks_done": 12,
     "dod_ids": [
       "DOD-1",
       "DOD-2",
       "DOD-3",
       "DOD-4",
-      "DOD-5"
+      "DOD-5",
+      "DOD-6",
+      "DOD-7",
+      "DOD-8",
+      "DOD-9",
+      "DOD-10",
+      "DOD-11",
+      "DOD-12"
     ],
-    "unchecked_dod": [
-      "DOD-5"
-    ],
+    "unchecked_dod": [],
     "duplicate_dod_ids": [],
     "unrecognized_dod_checks": []
   },
@@ -54,14 +37,14 @@
   "permission_blocked_action_ids": [],
   "permission_retry_authorized_action_ids": [],
   "required_execution_ids": [],
-  "next_action": "Continue authorized independent work and resolve the specific failed action without bypassing cancellation or permission.",
+  "next_action": "Completion checks passed; retain this receipt and report the verified outcome.",
   "limits": [
     "This program checks metadata, byte hashes, supplied acceptance records, process exit status and time. It does not prove scientific validity or intercept a model final response.",
     "Required execution items must be extracted from the original request and complete input inventory before acceptance; this checker cannot discover omitted requirements or prove an input-unavailability explanation.",
     "Permission rejection is action-scoped metadata, not a new whole-task stop. Explicit human permission must identify the blocked action before retry."
   ],
-  "policy_sha256": "242cd75869c1966458c9f4270604bf5814a4ab41e587a328a964ba023d25d3e9",
-  "state_sha256": "89b38dcb581062652265c82ebe170dee8c6250a2db1c58f50843308d3efaacf6",
+  "policy_sha256": "275cd28c16008d0533fb493501bd4d0b822c4b104cdcfc2bdfa32fbde00e0704",
+  "state_sha256": "0c278b540e082c6ed9a39f00ace6bc9dfdd3096ae463d99dd624f756c274dcfd",
   "guard_sha256": "11ffe2187aa8349989208425931df9385d03957c6c620705f1af3a28a1a0afa9",
   "clock_source": "system_utc"
 }
