@@ -1,0 +1,8 @@
+{"commands":[
+  {"command":"parameters.add","params":{"name":"pitch","expression":"14 mm"}},
+  {"command":"solid.box","params":{"length":24,"width":36,"height":3,"body_name":"Gauge","operation":"new"}},
+  {"command":"solid.hole","params":{"position":["12-pitch/2",6,3],"diameter":2.4}},
+  {"command":"solid.hole","params":{"position":["12+pitch/2",6,3],"diameter":2.4}},
+  {"command":"solid.hole","params":{"position":["12-pitch/2",30,3],"diameter":2.4}},
+  {"command":"solid.hole","params":{"position":["12+pitch/2",30,3],"diameter":2.4}}
+]}

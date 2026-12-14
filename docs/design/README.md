@@ -90,3 +90,6 @@ bounded と more_capacity は飽和上限と上限変更時の単調性、outsid
 invalid_stops、latched、reset_disarms は故障時の指令と復帰条件、removed と retained は物理IDを維持した選択を扱う。
 healthy は校正・鮮度を含む外部判定、arm は明示許可イベント。毎周期 advance の結果で force を評価する。共有電源の干渉や数値丸めは証明対象外。
 PDFは Noto Serif CJK JP と Noto Sans CJK JP を用意し、docs/design で `xelatex -halt-on-error model.tex` を実行する。
+
+[編集可能な寸法確認板](cad/plate.sc) · [14 mm](cad/p14.step) · [18 mm](cad/p18.step)。
+取付穴の間隔を変えて検査する教材であり、製造用の実機部品ではない。

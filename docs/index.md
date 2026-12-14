@@ -54,3 +54,5 @@ chapters/getting_started
 chapters/the_hardware
 chapters/the_firmware
 chapters/the_software
+design/README
+```
