@@ -33,10 +33,10 @@ yuki-inaho/skills 0bd51b4 の作成・レビュー手順と実行時の完了検
 - [x] 🧪 **テスト**: xelatex -halt-on-error model.tex（fmtをローカル生成） を同ディレクトリで実行しPDFを読む
 - [x] 🛠 **エラー時対処**: 欠字やはみ出しを直す
 ### 手順 5: 実装・形式化
-- [ ] 🖐 **操作**: docs/design/Glove.lean を作る
-- [ ] 🔎 **確認**: 故障・上限・指の独立性
-- [ ] 🧪 **テスト**: lean docs/design/Glove.lean
-- [ ] 🛠 **エラー時対処**: 未証明を残さず命題の前提を見直す
+- [x] 🖐 **操作**: docs/design/Glove.lean を作る
+- [x] 🔎 **確認**: 故障・上限・指の独立性
+- [x] 🧪 **テスト**: lean docs/design/Glove.lean
+- [x] 🛠 **エラー時対処**: 未証明を残さず命題の前提を見直す
 ### 手順 6: 実装・SolidCraft
 - [ ] 🖐 **操作**: skills/doglove-solidcraft/SKILL.md を作る
 - [ ] 🔎 **確認**: 独立した実行例を収録
@@ -90,3 +90,7 @@ temp/policy.json SHA256 242cd75869c1966458c9f4270604bf5814a4ab41e587a328a964ba02
 | 2026-12-14 | 16:05:11 JST+0900 | Codex | 14 | 張力差と仕事率、保持による0.25 mJを手計算で照合 |
 | 2026-12-14 | 16:05:11 JST+0900 | Codex | 15 | Tectonicは日本語改行失敗。xetex -ini でfmt生成後XeLaTeXで4頁、全頁を目視 |
 | 2026-12-14 | 16:05:11 JST+0900 | Codex | 16 | 欠字とOverfullなし。再レビューで連続系の受動性と整数指令の検証範囲を分離。Lean開始 |
+| 2026-12-14 | 16:06:17 JST+0900 | Codex | 17 | Glove.lean と説明追加 |
+| 2026-12-14 | 16:06:17 JST+0900 | Codex | 18 | 9命題と3例、故障時の優先順位を照合 |
+| 2026-12-14 | 16:06:17 JST+0900 | Codex | 19 | Lean 4.19.0 exit 0。代表4命題の依存は標準公理のみ |
+| 2026-12-14 | 16:06:17 JST+0900 | Codex | 20 | 未証明なし。再レビューで外部healthyの前提を明記。CAD開始 |

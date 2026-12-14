@@ -81,3 +81,12 @@ M288のXLをM077に置換すると、直結では論文IVの停止トルク目�
 2. 軸心・ホーンの歯形・ボルト円・穴深さ・ケーブル出口・保守空間を図面と実測で比較。取付板だけを差し替え、腕長と可動域を再計算。CAD例の穴は仮寸法。
 3. 通信方式、角度分解能、符号、零点、読取番地、電流制限付き位置制御の有無を確認。非互換なら位置読取・制限・遮断を機種別に実装。位置のみの機種へ比例ゲインを移植しない。
 4. 使用速度と温度で許される出力軸トルクを負荷試験で求めて --limit（N m）に入力。--radius はサーボ側、--joint-radius は指側、--arm は有効腕長（全てm）、--efficiency は無次元。既定値と0.05は比較用仮定。各指の仕様が違えば指別に Drive を作る。反力と変位を独立に測り、計算との差を記録する。
+
+## 数式と証明の再検査
+
+Lean 4.19.0 の標準ライブラリのみで `lean docs/design/Glove.lean` を実行する。
+PDF 3頁の式を、変位 µm、速度 µm/s、力 µN、整数の K,B で表す。負の整数を自然数に写すと零になる。
+bounded と more_capacity は飽和上限と上限変更時の単調性、outside と no_pull は非接触と引張り禁止、
+invalid_stops、latched、reset_disarms は故障時の指令と復帰条件、removed と retained は物理IDを維持した選択を扱う。
+healthy は校正・鮮度を含む外部判定、arm は明示許可イベント。毎周期 advance の結果で force を評価する。共有電源の干渉や数値丸めは証明対象外。
+PDFは Noto Serif CJK JP と Noto Sans CJK JP を用意し、docs/design で `xelatex -halt-on-error model.tex` を実行する。
