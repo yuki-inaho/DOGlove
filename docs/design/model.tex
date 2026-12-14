@@ -1,6 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=23mm]{geometry}
 \usepackage{amsmath,amssymb,fontspec,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{rust}{HTML}{C45226}
+\definecolor{pale}{HTML}{E8F4F1}
+\tikzset{every picture/.style={font=\sffamily\small,>=Stealth},
+ block/.style={draw=sea,rounded corners=2pt,fill=pale,minimum height=8mm,align=center,inner sep=4pt},
+ link/.style={line width=4pt,navy,line cap=round},
+ joint/.style={circle,draw=sea,fill=white,line width=1pt,inner sep=2pt}}
+\newcommand{\capline}[2]{\par{\small\color{navy}\textbf{図 #1}\quad #2}\par}
 \setmainfont{Noto Serif CJK JP}
 \setsansfont{Noto Sans CJK JP}
 \XeTeXlinebreaklocale "ja"
@@ -9,13 +18,102 @@
 \definecolor{navy}{HTML}{14324B}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\linespread{1.18}
+\linespread{1.10}
 \newcommand{\topic}[2]{{\sffamily\color{sea}DOGlove\quad /\quad #1\hfill DESIGN NOTES\par}
 {\color{sea}\hrule}\vspace{5mm}{\sffamily\bfseries\color{navy}\LARGE #2\par}}
 \newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
 \newcommand{\pos}[1]{\left[#1\right]_+}
 \begin{document}
-\topic{01}{指の運動と反力の定義}
+\topic{01}{手の触覚装置は何をつくるか}
+\textbf{手を閉じたとき、どの指の、どの方向の運動に抵抗できるか。}
+この問いに答えるには、部品表だけでなく、力と情報の通り道を追う必要がある。
+ここでは皮膚や関節に制御可能な機械刺激を与える装置を扱う。
+振動による接触の通知と、運動を妨げる持続的な力覚を区別する。
+
+\begin{center}
+\begin{tikzpicture}
+\node[block] (j) at (0,0) {関節\\軸・可動域};
+\node[block] (f) at (3.6,0) {指\\直列リンク};
+\node[block] (h) at (7.2,0) {手\\共通の掌};
+\node[block] (o) at (11,0) {接触課題\\つまむ・離す};
+\draw[->,thick] (j)--(f);\draw[->,thick] (f)--(h);\draw[->,thick] (h)--(o);
+\node[block] (m) at (0,-2) {モーターと伝達};
+\node[block] (s) at (3.6,-2) {角度センサ};
+\node[block] (c) at (7.2,-2) {姿勢推定};
+\node[block] (w) at (11,-2) {接触モデル};
+\draw[->,rust,thick] (m)--node[left]{駆動}(j);
+\draw[->,sea,thick] (f)--(s);\draw[->,sea,thick] (s)--(c);\draw[->,sea,thick] (c)--(w);
+\draw[->,rust,thick] (w.south)--++(0,-.6)-|node[below,pos=.24]{実現できる指令に制限}(m.south);
+\draw[->] (o)--(w);
+\end{tikzpicture}
+\end{center}
+\capline{1}{構造を横に、情報と駆動の循環を下に示す。センサと駆動源は別々に省略できる。}
+
+\subt{階層を一つ上げると何が計算できるか}
+\textbf{関節。} 回転軸、原点、角度範囲を指定する。直接角度を読む軸、索の伝達比を
+介してサーボ角から推定する軸、読めない軸を区別する。駆動しない軸にも荷重はかかる。
+センサが付いてもその軸を制動できるとは限らない。
+
+\textbf{指。} 近位から遠位へリンクを結び、末端の取付点を指定して初めて、
+各関節角から指先位置を計算できる。力の向きを決めると各軸に必要なトルクが決まる。
+同じ機構で軸を一つ固定するだけでも、実現すべきトルクの条件は変わる。
+
+\textbf{手。} 指を共通座標で配置すると指間距離、相対速度、物体に与える合力を
+定義できる。持続力を返すには指腹からリンク、伝達、支持部、装着者へ荷重が
+戻る経路が要る。振動子は内部質量を動かして局所的な刺激をつくる。
+
+\subt{DOGlove への対応}
+原機は四指各4軸と親指5軸。16個の角度センサと5台のサーボ位置読取で
+21角度を得る。持続力の駆動は各指の根元屈曲1軸、振動子は各指先に1個。
+角度情報が21個あっても、21方向の関節トルクを指定できるわけではない。
+
+\newpage
+\topic{02}{測る軸と力を返せる軸}
+有限の指集合を $I$ とし、指 $i$ の関節数を $d_i$、手全体の関節数を
+$D_q=\sum_{i\in I}d_i$ とする。掌は固定し、全角度を $Q\in\mathbb R^{D_q}$ と書く。
+\begin{center}
+\begin{tikzpicture}
+\fill[pale] (-1,-.6) rectangle (1,.6);
+\node at (0,0){掌};
+\draw[link] (1,0)--(5,0)--(8,-.65)--(10,-1.7);
+\foreach \x/\y/\lab in {1.3/0/開閉,2.6/0/根元屈曲,5/0/中間,8/-.65/遠位}{
+\node[joint] at (\x,\y){};
+\node[above,font=\sffamily\footnotesize] at (\x,\y+.16){\lab};}
+\draw[rust,very thick] (2.6,0) circle(.25);
+\node[block] (u) at (2.6,-1.7){出力軸};
+\draw[->,rust,thick] (u)--node[right]{索}(2.6,-.25);
+\fill[sea] (10,-1.7) circle(.13);
+\node[right] at (10.1,-1.7){指腹};
+\draw[->,rust,thick] (10,-1.7)--(10,.2) node[above]{抵抗};
+\node[sea] at (6,-1.7){遠位は計測のみ};
+\end{tikzpicture}
+\end{center}
+\capline{2}{四軸指の接続順を展開した模式図。開閉軸と屈曲軸は実際には同一平面上にない。}
+
+\subt{観測と駆動は異なる写像}
+ある姿勢の近傍で、校正後の角度変化を $\delta y=H\delta Q$ とする。
+$H$ の列数は $D_q$、行数は独立とは限らない測定値の数。
+全角度の微小変化を一意に区別できる条件は $\ker H=\{0\}$。
+例えば二軸の和だけでは $(1,-1)$ の変化を検出できない。索が緩むと
+サーボ角から関節角への一意性自体を再検討する必要がある。
+
+持続力用の出力軸を $m$ 本、出力軸トルクを $u\in\mathbb R^m$、
+伝達行列を $A\in\mathbb R^{D_q\times m}$ と置く。
+許容集合 $\mathcal U$ は軸ごとの上限、共有電源、熱などで制約される。
+\[
+  \tau=A u,\qquad \mathcal T=\{Au:u\in\mathcal U\}.
+\]
+必要トルク $\tau_*$ を実現できる条件は $\tau_*\in\mathcal T$。
+一つのモーターが二軸を同じ向きに駆動する列 $(1,1)^T$ だけなら、
+$(1,-1)^T$ は作れない。強いモーターでもこの方向の制約は解消しない。
+
+\subt{変更時に保存するもの}
+指を外すときは物理IDで行と列を選び直す。親指と薬指の場合は
+$d_0+d_3=9$、持続力入力は2本。モーター交換では $H$ の換算、$A$ の倍率、
+$\mathcal U$ の速度・温度依存を再検査する。元の零点は自動的に継承しない。
+
+\newpage
+\topic{03}{指の運動と反力の定義}
 \textbf{設計上の問い}\quad
 サーボが一つの指に、ある姿勢で何 N の抵抗を返せるか。
 答えには力を測る方向と、動かしてよい関節の指定が要る。
@@ -23,8 +121,8 @@
 力 N、トルク N m を用いる。添字を省いた式は各指に適用する。
 
 \subt{掌から先端まで}
-指の集合を $I\subseteq\{0,1,2,3,4\}$ とし、0 が親指。
-一指の関節数は $d=4+\mathbf1_{0\text{番指}}$。
+DOGlove では指の集合を $I\subseteq\{0,1,2,3,4\}$ とし、0 が親指。
+指 $i$ の関節数は $d=4+\mathbf1_{\{i=0\}}$。
 掌を固定し、近位から関節角を $q\in\mathbb R^d$ とする。
 各関節の固定並進 $a_j$、固定回転 $R_j$、局所単位軸 $u_j$、
 末端の局所位置 $b$ を与える。軸は各リンク原点を通る。
@@ -35,6 +133,22 @@
 $[u]_\times v=u\times v$。掌座標系での関節中心を $o_j$、軸を $z_j$ とすると、
 $J_j=z_j\times(p-o_j)$ がヤコビ行列 $J$ の第 $j$ 列であり、$\dot p=J\dot q$。
 
+\begin{center}
+\begin{tikzpicture}
+\fill[pale] (8,-.5) rectangle (11,2.2);
+\draw[sea,thick] (8,-.5)--(8,2.2) node[above]{壁};
+\draw[link] (0,0)--(3,1.6)--(5.7,1.9)--(9,1.4);
+\foreach \x/\y in {0/0,3/1.6,5.7/1.9,9/1.4}{\node[joint] at (\x,\y){};}
+\draw[dashed] (0,0)--(0,1.4)--(9,1.4);
+\draw[<->] (-.4,0)--node[left]{$|h|$}(-.4,1.4);
+\draw[->,rust,very thick] (9,1.4)--(6.5,1.4) node[below]{$-Fn$};
+\draw[->,sea,thick] (9,1.4)--(10.6,1.4) node[above]{$n$};
+\draw[<->] (8,.35)--node[below]{$x$}(9,.35);
+\node[below] at (0,0){根元軸};
+\node[above] at (9,1.5){$p$};
+\end{tikzpicture}
+\end{center}
+\capline{3}{平面内で他軸を固定した例。腕長は根元軸から力の作用線までの垂直距離。}
 \subt{片側拘束と仮想仕事}
 壁上の一点 $p_0$ と、壁の内部に向く単位法線 $n$ を固定する。
 侵入量 $x=n^T(p-p_0)$ は外側で負、侵入速度は $v=n^TJ\dot q$。
@@ -49,7 +163,7 @@ $h$ は符号付きの腕長である。$h=0$ ならこの試験で力を逆算�
 一軸では発生できない。以下の N 表示はこの拘束試験での等価値である。
 
 \newpage
-\topic{02}{二本の索が伝えるトルク}
+\topic{04}{二本の索が伝えるトルク}
 \subt{回転の向きと張力差}
 出力軸角 $\theta$ と指側屈曲角 $q_b=e^Tq$ は、同じ屈曲に対し正とする。
 有効半径をサーボ側 $r_s>0$、指側 $r_f>0$ とし、巻層変化を無視。
@@ -63,6 +177,20 @@ $h$ は符号付きの腕長である。$h=0$ ならこの試験で力を逆算�
 軸を固定したとき指から見た接線剛性は両側張りで $2k_cr_f^2$。
 中立ではトルクが零でも各索に $k_cs_0$ が残る。
 
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\lab/\rad in {0/出力側/s,7/指側/f}{
+\draw[sea,fill=pale,thick] (\x,0) circle(.92);
+\draw[->] (\x,0)--node[right]{$r_\rad$}(\x,.92);
+\fill[navy] (\x,0) circle(.07);
+\node[below] at (\x,-1){\lab};}
+\draw[<-,rust,line width=1.5pt] (0,.92)--node[above]{索 A：屈曲側 $T_A$}(7,.92);
+\draw[->,sea,line width=1.5pt] (0,-.92)--node[below]{索 B：伸展側 $T_B$}(7,-.92);
+\draw[->,rust,thick] (8.25,0) arc (0:100:1.25);
+\node[align=left] at (10.2,0){$T_A>T_B$\\屈曲側が優勢};
+\end{tikzpicture}
+\end{center}
+\capline{4}{経路を平面に展開した等径例。矢印は屈曲時の索の移動。方向転換用の固定滑車は省略。}
 \subt{動的な整合性を検算する}
 他軸を拘束し、重力を補償した試験を考える。慣性 $M_s,M_f>0$ (kg m$^2$)、
 粘性 $b_s,b_f\ge0$ (N m s/rad)、入力トルク $u$、人からのトルク $w$ を与える。
@@ -82,12 +210,12 @@ $h$ は符号付きの腕長である。$h=0$ ならこの試験で力を逆算�
 \subt{準静的な設計近似}
 張った非伸縮極限では $\theta=G q_b+\mathrm{const.}$、$G=r_f/r_s$。
 理想的な仕事率保存からトルク倍率も $G$。計算用に出力軸の許容値
-$L>0$ と実測に基づく低減係数 $0<\eta\le1$ を置き、利用可能量を
+$L>0$ と試験で定める低減係数 $0<\eta\le1$ を置き、利用可能量を
 $C=\eta GL$ とする。これは選定用の包絡であり、逆駆動時の摩擦モデルではない。
 上の動力学に同じ損失を重ねて加えない。
 
 \newpage
-\topic{03}{押し込み、解放、飽和}
+\topic{05}{押し込み、解放、飽和}
 \subt{仮想壁の構成則}
 静止した壁と局所的に一定な $a=|h|>0$ を仮定する。
 $K\ge0$ (N/m)、$B\ge0$ (N s/m)、$P=C/a$ (N)、
@@ -104,6 +232,21 @@ $S(z)=\min(P,\pos{z})$ とおく。初期状態は無効。
 $|h|$ が測定不確かさ以下なら無効化し、微小な腕長で割らない。
 $-hF/(\eta G)$ は選定上の出力軸換算値であり、電流指令ではない。
 
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.45cm]
+\fill[pale] (0,0) rectangle (5,1.6);
+\draw[->] (-1,0)--(5.6,0) node[right]{$x$ (mm)};
+\draw[->] (0,0)--(0,2.1) node[above]{$F$ (N)};
+\foreach \x in {-1,1,2,3,4,5}{\node[below] at (\x,0){\x};}
+\foreach \y in {0.8,1.6}{\draw[dashed] (0,\y) node[left]{\y}--(5,\y);}
+\draw[sea,very thick] (-1,0)--(0,0)--(3.2,1.6)--(5,1.6);
+\draw[rust,thick,dashed] (0,0)--(1.6,.8)--(5,.8);
+\node[above,sea] at (4,1.6){基準};
+\node[below,rust] at (4,.8){トルク半減};
+\draw[fill=sea] (3.2,1.6) circle(1.7pt);
+\end{tikzpicture}
+\end{center}
+\capline{5}{静止時の力。次頁の条件で傾きは0.5 N/mm。飽和は3.2 mm、半減時は1.6 mmから。}
 \subt{連続時間で検査できること}
 $g=1$ と $P$ を固定する。蓄積量 $U(x)=\int_0^{\pos{x}}S(Ks)\,ds$
 は $K=0$ で零、$K>0$ で侵入量 $P/K$ まで二次、それ以降は線形。
@@ -128,7 +271,7 @@ $\sum_k -F_k\Delta x_k$ を積算し、遅延、欠測、逆転を含めて確�
 実機では指令値の代わりに同期した荷重計の力を使う。
 
 \newpage
-\topic{04}{設計値を変えて再計算する}
+\topic{06}{設計値を変えて再計算する}
 \subt{拘束した一指の例（仮定値）}
 $r_s=r_f=8$ mm、$\eta=0.8$、$L=0.10$ N m、$h=+0.050$ m。
 $K=500$ N/m、$B=2$ N s/m。これより $C=0.08$ N m、$P=1.6$ N。
@@ -162,9 +305,94 @@ $K_{p0}+\lambda(K_{p1}-K_{p0})$。端点は未同定であり、上の $K$ と�
 $m,k>0,c\ge0$。駆動力 $f$ と静止初期値を与え、台への反力は
 $-m\ddot z$。周期定常状態では一周期平均が零で、保持力には加算しない。
 
+\begin{center}
+\begin{tikzpicture}[x=.087cm]
+\draw[->] (0,0)--(130,0) node[right]{$s$ (g)};
+\foreach \x in {0,10,50,100}{\draw[gray,dotted] (\x,0) node[below]{\x}--(\x,1.5);}
+\draw[sea,line width=4pt] (10,1.15)--(100,1.15);
+\node[left] at (0,1.15){振動};\draw[rust,line width=4pt,->] (50,.48)--(127,.48);
+\node[left] at (0,.48){反力};
+\foreach \x/\y in {10/1.15,100/1.15,50/.48}{\draw[fill=white] (\x,\y) circle(2pt);}
+\end{tikzpicture}
+\end{center}
+\capline{6}{遠隔入力の境界規約。白丸を含まない。上の仮想壁試験とは入力が異なる。}
 \subt{適用範囲と出典}
 指別に同じ計算を行う。共有電源や掌の変形を介した結合は含まない。
 Lean 4 は整数化した指令の境界を検査する。実数の力学は本稿の導出による。
 原機の構成は Zhang ほか、DOGlove、arXiv:2502.07730v1、IV–V、
 および yuki-inaho/DOGlove 66c6f6a に基づく。仮想壁は再設計例である。
+\newpage
+\topic{07}{映像の読み方と姿勢による違い}
+\subt{同じ駆動源でも力が変わる理由}
+人差指の遠位二軸を伸ばした状態で固定する。XMLの根元屈曲軸から先端までの
+回転半径は $R=70+60+45=175$ mm。根元だけを回す試験で、接触時の軌道の
+接線に壁法線を合わせる。壁に入る向きを正とする回転角 $\alpha$ を使う。
+映像では元の bend\_3 座標 $q_b=-\alpha$。接触角 $\alpha_c=0.38$ rad。
+\[
+ x=R\sin(\alpha-\alpha_c),\quad
+ h=\frac{\partial x}{\partial q_b}=-R\cos(\alpha-\alpha_c),
+ \qquad P=\frac{\eta GL}{|h|}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\foreach \y/\w/\lab/\val in {2/8/仮想治具 50 mm/1.60,1/2.286/人差指 175 mm/0.457,0/1.143/同じ指で半減/0.229}{
+\node[left] at (0,\y){\lab};
+\fill[sea] (0,\y-.19) rectangle (\w,\y+.19);
+\node[right] at (\w,\y){\val\ N};}
+\end{tikzpicture}
+\end{center}
+\capline{7}{接触姿勢での上限。上二行は $C=0.08$ N m、下段は $0.04$ N m。接触直後の実際の要求値は侵入量にも依存する。}
+
+\subt{二段階の実験}
+映像前半は指定した指を一緒に曲げて戻す。これは先端位置の例であり、
+駆動していない関節にも角度を与える。後半は選択した一指の根元以外を固定し、
+壁に向かって回してから戻す。壁は計算上の平面で、ほかの指には作用しない。
+各フレームで先端位置を壁法線へ射影し、差分速度とその姿勢の上限から
+抵抗を計算する。侵入が零以下なら抵抗は零。手を戻すと粘性項は抵抗を弱める。
+
+動画の運動は先に指定している。表示される力が指を動かしているわけではない。
+力が変位を決める解析には4頁の運動方程式へ人の入力と実際の制御則を結合する
+必要がある。上限が姿勢で変化するので、5頁の固定上限の証明も直接は適用できない。
+
+\newpage
+\topic{08}{二つの指から「つまむ」が成立する条件}
+\subt{幾何学的な接近と力学的な保持}
+同一の掌座標で異なる二点 $p_i,p_j$ を測る。距離 $\ell=\|p_j-p_i\|>0$、
+方向 $d=(p_j-p_i)/\ell$ とすると
+\[
+ \dot\ell=d^T(J_j^{\rm tip}\dot q_j-J_i^{\rm tip}\dot q_i).
+\]
+ここで $J_i^{\rm tip}$ は指 $i$ 全体の先端ヤコビ行列。$\dot\ell<0$ は接近を
+意味する。物体の有無も保持の成否もこの条件だけでは分からない。
+
+\begin{center}
+\begin{tikzpicture}
+\draw[link] (-1,0)--(1,1)--(3,1);
+\draw[link] (11,0)--(9,1)--(7,1);
+\draw[sea,fill=pale] (3,0) rectangle (7,2);
+\draw[->,rust,very thick] (3,1)--(4.7,1) node[above]{$f_i$};
+\draw[->,rust,very thick] (7,1)--(5.3,1) node[above]{$f_j$};
+\foreach \x/\t in {3/i,7/j}{\node[joint] at (\x,1){};\node[above] at (\x,2){$p_\t$};}
+\draw[<->] (3,-.35)--node[below]{$\ell$}(7,-.35);
+\node at (1,1.5){指 $i$};\node at (9,1.5){指 $j$};
+\end{tikzpicture}
+\end{center}
+\capline{8}{物体が受ける力。反対向きで同一直線上の等しい力は、合力も合モーメントも零にできる。指に戻る力は逆向き。}
+
+\subt{成立条件を一つずつ検査する}
+物体上の基準点を $c$ とし、接触力 $f_i$ は指から物体へ作用するものとする。
+外力 $f_e$、外モーメント $m_e$ がある静止物体では
+\[
+ \sum_i f_i+f_e=0,\qquad \sum_i(p_i-c)\times f_i+m_e=0 .
+\]
+圧縮を正に取った法線成分 $f_n$ と接線成分 $f_t$ は各点で
+$f_n\ge0,\ \|f_t\|\le\mu f_n$ を満たす必要がある（摩擦係数 $\mu\ge0$）。
+例えば横から同じ強さで挟んでも、摩擦が零なら下向きの重力を支えられない。
+さらに各指で装置から人に返したいトルクが2頁の許容集合に含まれるかを検査する。
+
+\subt{設計を変更したら}
+指を外せば接触点と反力の候補が減る。モーターを強くしても、失われた接触点や
+独立な駆動方向は戻らない。一方、力の方向が作れて大きさだけが足りないなら、
+伝達比、速度、巻取り余長、連続許容トルクを見直す。これが構造変更と部品交換を
+切り分ける判断基準になる。
 \end{document}
