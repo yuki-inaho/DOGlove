@@ -1,0 +1,16 @@
+{
+  "schema": "completion-policy/1",
+  "task_id": "xl430-hand-design",
+  "required_dod_ids": ["DOD-1", "DOD-2", "DOD-3", "DOD-4", "DOD-5", "DOD-6", "DOD-7", "DOD-8"],
+  "required_artifacts": [
+    {"id": "design", "path": "docs/design/xl430/README.md"},
+    {"id": "sources", "path": "docs/design/xl430/sources.md"},
+    {"id": "theory", "path": "docs/design/model.pdf"},
+    {"id": "formal", "path": "docs/design/XL430.lean"},
+    {"id": "movie", "path": "docs/design/xl430/demo.mp4"},
+    {"id": "review", "path": "docs/design/xl430/review.md"}
+  ],
+  "required_checks": ["xl430-numerical", "xl430-lean", "xl430-media", "xl430-docs", "xl430-remote"],
+  "not_before": null,
+  "not_before_instruction_ref": null
+}
