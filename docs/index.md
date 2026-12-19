@@ -33,6 +33,8 @@ For experienced developers, we also highlight the key steps below👇:
 ## Customizing
 [一指からの再設計と反力モデル（日本語）](design/README.md)
 
+[XL430で作る弾性出力の設計（日本語）](design/xl430/README.md)
+
 Want to customize your DOGlove, explore the key design ideas, or contribute to the project?  
 Check out the following sections for more details!
 
@@ -57,4 +59,9 @@ chapters/the_software
 quick_start/04_assemble_glove
 design/README
 design/review
+design/xl430/README
+design/xl430/sources
+design/xl430/mechanism-notes
+design/xl430/cad/README
+design/xl430/review
 ```

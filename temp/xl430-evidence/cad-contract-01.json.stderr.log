@@ -1,0 +1,17 @@
+test_default_radius_changes_are_rejected (test_config_contract.GeometryConfigContractTests.test_default_radius_changes_are_rejected) ... ok
+test_different_motor_model_cannot_reuse_xl430_case (test_config_contract.GeometryConfigContractTests.test_different_motor_model_cannot_reuse_xl430_case) ... ok
+test_effective_per_finger_override_takes_precedence (test_config_contract.GeometryConfigContractTests.test_effective_per_finger_override_takes_precedence) ... ok
+test_invalid_geometry_is_rejected_before_cli_or_output (test_config_contract.GeometryConfigContractTests.test_invalid_geometry_is_rejected_before_cli_or_output) ... ok
+test_known_speed_only_comparison_keeps_same_geometry (test_config_contract.GeometryConfigContractTests.test_known_speed_only_comparison_keeps_same_geometry) ... ok
+test_names_ids_and_noncontiguous_subset_remain_configurable (test_config_contract.GeometryConfigContractTests.test_names_ids_and_noncontiguous_subset_remain_configurable) ... ok
+test_nonfinite_or_malformed_radius_is_rejected (test_config_contract.GeometryConfigContractTests.test_nonfinite_or_malformed_radius_is_rejected) ... ok
+test_per_finger_model_swap_is_rejected (test_config_contract.GeometryConfigContractTests.test_per_finger_model_swap_is_rejected) ... ok
+test_per_finger_radius_changes_are_rejected (test_config_contract.GeometryConfigContractTests.test_per_finger_radius_changes_are_rejected) ... ok
+test_reference_dimensions_and_identity_are_preserved (test_config_contract.GeometryConfigContractTests.test_reference_dimensions_and_identity_are_preserved) ... ok
+test_unknown_selected_motor_key_is_rejected (test_config_contract.GeometryConfigContractTests.test_unknown_selected_motor_key_is_rejected) ... ok
+test_unused_motor_profiles_do_not_change_geometry_contract (test_config_contract.GeometryConfigContractTests.test_unused_motor_profiles_do_not_change_geometry_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.009s
+
+OK

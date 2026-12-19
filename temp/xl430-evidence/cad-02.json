@@ -1,0 +1,50 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-cad",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "docs/design/xl430/cad/build_cad.py",
+    "--cli",
+    "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+    "--out",
+    "temp/xl430-evidence/cad-final"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:20:02.068329+00:00",
+  "finished_at_utc": "2026-12-19T06:20:31.082923+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-02.json.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-02.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/verification.json",
+      "bytes": 22797,
+      "sha256": "e506370c8134e55c8a10eb6e6102df2489963e9345c4c2659b17f49d6f9fc287"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/cad/build_cad.py",
+      "bytes": 25229,
+      "sha256": "9257cccccad2716a5ea35bc9b56fe9da219b4a21a31cd423904c01fa598aed8e"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

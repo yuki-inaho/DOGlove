@@ -24,6 +24,9 @@ extensions = [
     'myst_parser',
 ]
 
+# The design notes use inline and display dollar math consistently.
+myst_enable_extensions = ["dollarmath"]
+
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 

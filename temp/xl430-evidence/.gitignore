@@ -1,0 +1,16 @@
+# Retain receipts, logs and review sheets, not copied sites or TeX runtimes.
+docs-written/*
+!docs-written/verification.json
+!docs-written/logs/
+cad-final/*
+!cad-final/verification.json
+integrated/*
+!integrated/*.json
+!integrated/*.log
+!integrated/docs/
+integrated/docs/*
+!integrated/docs/verification.json
+!integrated/docs/logs/
+!integrated/cad/
+integrated/cad/*
+!integrated/cad/verification.json

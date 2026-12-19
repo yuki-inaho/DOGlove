@@ -22,6 +22,50 @@ import zlib
 TOL = 0.001
 EXPECTED_CLI = "solidcraft-cli 0.64.0"
 OFFICIAL_BINARY_SHA256 = "0cb7b6643b3b9157b8c6ea21a2a1d733bdb0fe4c1ca83aa8bd62b0b30dac5d0e"
+REFERENCE_EFFECTIVE_RADIUS_M = 0.012
+REFERENCE_MOTOR_MODELS = frozenset({
+    "XL430-W250-T",
+    # This explicitly named comparison changes command speed, not the case.
+    "XL430-W250-T / deliberately lower configured speed",
+})
+
+
+def validate_geometry_contract(data: dict) -> None:
+    """Reject a numerical configuration that the reference CAD cannot represent.
+
+    Names and IDs are configurable; the present geometry has a deliberately
+    narrower contract. Validate the effective per-finger values, including
+    defaults, before producing any files. The 13 mm drum generated separately
+    is a shape-editing example, not evidence of whole-device configuration
+    support. A new motor model needs a drawing-backed geometry implementation.
+    """
+    defaults = data.get("defaults")
+    motors = data.get("motors")
+    if not isinstance(defaults, dict) or not isinstance(motors, dict):
+        raise ValueError("CAD requires the numerical defaults and motor profiles")
+    for entry in data["fingers"]:
+        fields = {**defaults, **entry}
+        name = fields.get("name", "<unnamed>")
+        key = fields.get("motor")
+        if not isinstance(key, str) or key not in motors:
+            raise ValueError(f"{name}: unknown selected motor profile {key!r}")
+        profile = motors[key]
+        model = profile.get("model") if isinstance(profile, dict) else None
+        if not isinstance(model, str) or model not in REFERENCE_MOTOR_MODELS:
+            raise ValueError(
+                f"{name}: motor model {model!r} has no supported CAD geometry; "
+                "update the case and horn from its official drawing first"
+            )
+        for field in ("motor_radius_m", "joint_radius_m"):
+            radius = fields.get(field)
+            if (type(radius) not in (int, float) or not math.isfinite(radius)
+                    or not math.isclose(radius, REFERENCE_EFFECTIVE_RADIUS_M,
+                                        rel_tol=0, abs_tol=1e-12)):
+                raise ValueError(
+                    f"{name}: {field}={radius!r} is unsupported by the reference CAD; "
+                    "both effective radii must be 0.012 m. Update the drum, "
+                    "joint-side mechanism and geometric checks before using another radius"
+                )
 
 
 @dataclass(frozen=True)
@@ -123,10 +167,11 @@ class Runner:
 
 
 def layout_from_config(config: Path) -> Layout:
-    """Use the numerical study as the identity authority, not a CAD-local numbering."""
+    """Use shared identities, while rejecting unsupported geometry settings."""
     data = json.loads(config.read_text())
     if data.get("schema") != "doglove-xl430-study/1":
         raise ValueError("Expected the XL430 study configuration schema")
+    validate_geometry_contract(data)
     fingers = data["fingers"]
     layout = Layout(tuple(f["name"] for f in fingers),
                     tuple(f["physical_id"] for f in fingers),
@@ -358,16 +403,22 @@ def snapshot(runner: Runner, design: Path, output: Path) -> dict:
 
 
 def build(cli: Path, output: Path, config: Path) -> None:
+    inventory = layout_from_config(config)
     runner = Runner(cli)
     version = runner.call("--version", json_result=False)
     if version != EXPECTED_CLI:
         raise ValueError(f"Expected {EXPECTED_CLI}, got {version}")
-    inventory = layout_from_config(config)
     output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(config, output / "source_config.json")
     report = {"cli": version, "official_archive_sha256": OFFICIAL_BINARY_SHA256,
               "source_config": str(config.resolve()),
               "source_config_sha256": hashlib.sha256(config.read_bytes()).hexdigest(),
+              "geometry_contract": {
+                  "supported_motor_model_labels": sorted(REFERENCE_MOTOR_MODELS),
+                  "motor_and_joint_effective_radius_m": REFERENCE_EFFECTIVE_RADIUS_M,
+                  "configuration_scope": "finger identities and selection; fixed XL430 reference geometry",
+                  "drum_r13_scope": "isolated shape-editing example, not shared-config support",
+              },
               "geometry_tolerance_mm": TOL, "results": {}, "physical_validation": False}
     try:
         drum_script = Path(__file__).with_name("drum.json")
@@ -445,7 +496,7 @@ if __name__ == "__main__":
     parser.add_argument("--cli", type=Path, default=shutil.which("solidcraft-cli"))
     parser.add_argument("--out", type=Path, required=True, help="Fresh output directory; refuses an existing one")
     parser.add_argument("--config", type=Path, default=Path(__file__).parents[1]/"config.json",
-                        help="Numerical study configuration providing names, physical IDs, and bus IDs")
+                        help="Shared names/IDs; rejects motor models or radii outside the fixed XL430 CAD contract")
     options = parser.parse_args()
     if options.cli is None or not options.cli.is_file():
         parser.error("Supply --cli with the official SolidCraft 0.64.0 executable")

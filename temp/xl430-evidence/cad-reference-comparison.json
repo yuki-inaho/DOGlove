@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "solidcraft_checks": "PASS",
+  "reference_geometry_comparison": [
+    {
+      "file": "drum.step",
+      "byte_identical": true,
+      "sha256": "9d65fb3dd9728138a730ef0c6cef4d15ad6331636e34a692cb334625a0655abf"
+    },
+    {
+      "file": "drum_r13.step",
+      "byte_identical": true,
+      "sha256": "0b555d3ec153e6237b66e07ac2a7fe906045cd4b82eb859ccdc3e31c782360bf"
+    },
+    {
+      "file": "layout_1.step",
+      "byte_identical": true,
+      "sha256": "8942d6ed6f278ce7ba8e3d3baf74172992f57a3007c8721c1314be1f7f1fb19e"
+    },
+    {
+      "file": "layout_2.step",
+      "byte_identical": true,
+      "sha256": "e2bcd956e1408e3c9441db8153b458b9170743813386e24989193d25fcc098e5"
+    },
+    {
+      "file": "layout_2_p56.step",
+      "byte_identical": true,
+      "sha256": "cb749a577bf78cd6913553d2f8f868bdd2596e54f655c62f2ef5bb15111bec03"
+    },
+    {
+      "file": "layout_5.step",
+      "byte_identical": true,
+      "sha256": "7e46eb0ce31b029e5c3956fc29a1c0c4ffb5567c424710bfceec14f1d416e4cd"
+    },
+    {
+      "file": "layout_1.json",
+      "byte_identical": true,
+      "sha256": "662f3e5236211e6be6db7295e0c667b658ebe5d5b62dab097394ad7e79be6955"
+    },
+    {
+      "file": "layout_2.json",
+      "byte_identical": true,
+      "sha256": "6efbcb9ea567f1a0d511ce207de549b147fbf758acb2396f14418d02d6a8f7a4"
+    },
+    {
+      "file": "layout_5.json",
+      "byte_identical": true,
+      "sha256": "d4fc712e8fe9dc55f08f69f9e5b3e0807b5b483dca75266b8924695802d1fd1c"
+    },
+    {
+      "file": "drum.json",
+      "byte_identical": true,
+      "sha256": "08db0281bd1ea140c5c6ee560295b99009558d78546e1a08907593cb4cf328f3"
+    }
+  ],
+  "geometry_contract": {
+    "supported_motor_model_labels": [
+      "XL430-W250-T",
+      "XL430-W250-T / deliberately lower configured speed"
+    ],
+    "motor_and_joint_effective_radius_m": 0.012,
+    "configuration_scope": "finger identities and selection; fixed XL430 reference geometry",
+    "drum_r13_scope": "isolated shape-editing example, not shared-config support"
+  }
+}

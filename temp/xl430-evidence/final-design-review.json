@@ -1,0 +1,449 @@
+{
+  "schema": "doglove-independent-design-review/1",
+  "status": "PASS_DESIGN_REVIEW",
+  "accepted": true,
+  "recorded_at_utc": "2026-12-19T06:24:12.129584+00:00",
+  "recorded_at_jst": "2026-12-19T15:24:12.129584+09:00",
+  "visual_review_completed_at_jst": "2026-12-19T15:21:57+09:00",
+  "reviewer": {
+    "agent": "/root/xl430_formal",
+    "role": "最終文書・図・数理と実行証拠の査読担当",
+    "independence_scope": "親担当が作成・統合した文書と図の独立読解査読。XL430.leanとcheck_lean.pyは本担当の実装を含むため、Lean実装全体を独立第三者が監査したという意味ではない。"
+  },
+  "scope": {
+    "accepted": "設計DoDに対する内容・整合性・再現証拠の査読合格。機構の構想、数理設計、公称寸法検討、再生成できる数値例。",
+    "not_accepted_as_completed": [
+      "実機製作",
+      "人体への装着",
+      "ばね・リミッタ・解除機構の製造確定",
+      "実機の反力精度・帯域・発熱・停止・解除の測定",
+      "製造承認"
+    ],
+    "workdoc_checkboxes_git_and_completion_state": "主担当が別途処理する。本記録はチェック欄、Git反映、全DoDの完了状態を変更しない。",
+    "separate_user_request": {
+      "topic": "秋葉原での購入に関する追加質問",
+      "status": "主担当が別途回答中",
+      "included_in_this_design_acceptance": false
+    }
+  },
+  "source_sha256": {
+    "docs/design/model.pdf": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+    "docs/design/model.tex": "95caa0d430af9a08a68edd947311d6caf5e705c9815380aff277f1036ee107b2",
+    "docs/design/xl430/chapters.tex": "83777dea5b0dd217bc495cde7c14a3b2b3c605e0ebbaeb60ee380e5d9a200de7",
+    "docs/design/xl430/README.md": "d4c4bdf1c6a844852ddb6df1aba7d359483517957ffe2e1768567bb160c88470",
+    "docs/design/xl430/review.md": "afc5a56c0c1f082679301596d749e0aac667574a90c6d3fc0d9779dfd02bfe9d",
+    "docs/design/Glove.lean": "7388c61f37afc197b782196fa9dcd4934cd6ce8c35581ac955ebbf9e5f2bdae1",
+    "docs/design/Mechanism.lean": "3934b182e057339e0073a79dc36ce53f2c29fe3fed239d2f9b7280b10336f113",
+    "docs/design/XL430.lean": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f"
+  },
+  "read_materials": [
+    "docs/design/model.pdf",
+    "docs/design/model.tex",
+    "docs/design/xl430/chapters.tex",
+    "docs/design/xl430/README.md",
+    "docs/design/xl430/review.md",
+    "temp/workdoc_Dec19-2026_xl430_hand.md"
+  ],
+  "visual_review": {
+    "method": "本担当が前ターンにview_imageで全18頁を目視し、PDF抽出本文とREADME・査読記録・作業書を照合した。本記録作成時に、目視した各画像のSHAが最終PDFの描画と再生成PDFの描画に一致することを再照合した。",
+    "page_count": 18,
+    "pages": [
+      {
+        "page": 1,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-01.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-01.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-01.png",
+        "sha256": "1401ec52576d97ee484ac05ecb409fc31537ec3b6b0bac125fea99f7ecee6fd2",
+        "images_equal": true,
+        "finding": "関節・指・手・接触課題の階層と情報・駆動の経路、原機の21角度と5入力の区別を確認。"
+      },
+      {
+        "page": 2,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-02.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-02.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-02.png",
+        "sha256": "ab752b4e2360774dff6c3c5f181aa22778b50afab4f017d80c44c6776ff2a0d1",
+        "images_equal": true,
+        "finding": "観測写像Hと駆動写像A、有限指集合、物理IDを保存する選択の説明を確認。"
+      },
+      {
+        "page": 3,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-03.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-03.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-03.png",
+        "sha256": "94ada550578c8d5d039bbec9d8a1c96a4c53f8ed0b57e3d744322ac1526eef21",
+        "images_equal": true,
+        "finding": "順運動学、ヤコビ行列、壁法線、符号付き腕長と仮想仕事の図・式の対応を確認。"
+      },
+      {
+        "page": 4,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-04.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-04.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-04.png",
+        "sha256": "2dd0fd7cb91e71aa042f209be889aa949a9dbb0ec05a0239e3c3644acd8bfa16",
+        "images_equal": true,
+        "finding": "拮抗索の張力差、弾性エネルギー、運動方程式と前半のトルク倍率Gを確認。"
+      },
+      {
+        "page": 5,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-05.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-05.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-05.png",
+        "sha256": "162645e182c28539ade1d28516570822701e248f436ac26b763e68f64d58eaa5",
+        "images_equal": true,
+        "finding": "一方向仮想壁、飽和、連続時間のエネルギー不等式と標本化で追加される項の区別を確認。"
+      },
+      {
+        "page": 6,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-06.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-06.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-06.png",
+        "sha256": "65db4450a415c01d5f6373e35dc7f9993c0f9a25809117818f93261d8bda756e",
+        "images_equal": true,
+        "finding": "仮定値による拘束一指の計算例、振動と持続反力の区別、適用範囲を確認。"
+      },
+      {
+        "page": 7,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-07.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-07.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-07.png",
+        "sha256": "b36230624d2cd5488c114c7bdca73d38299b4f23bd614e9ceeb040d8c1248370",
+        "images_equal": true,
+        "finding": "175 mm治具と姿勢依存の腕長、指定運動の映像が力による動力学解ではない旨を確認。"
+      },
+      {
+        "page": 8,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-08.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-08.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-08.png",
+        "sha256": "8032535e593cef62f8dc0211b237779349eecb486388a7933002845ad9ffa145",
+        "images_equal": true,
+        "finding": "二指の接近と保持を区別し、接触力の釣合い、摩擦、駆動可能性を別条件とする説明を確認。"
+      },
+      {
+        "page": 9,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-09.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-09.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-09.png",
+        "sha256": "927fb1d8e8a2c2211e33875501bbdf5c8a6514e5066e0e4c2c5b4c2a84a4de42",
+        "images_equal": true,
+        "finding": "片側の能力不足と自由な受動軸の反例、既存Lean二仕様の単位の違いを確認。"
+      },
+      {
+        "page": 10,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-10.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-10.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-10.png",
+        "sha256": "ba2f7f2e8068de257c1ddc350f19370400d0b586967577b6ee632829b0f53786",
+        "images_equal": true,
+        "finding": "鏡映で位置・力はS、回転軸は−Sとする式、対応する接触・荷重・校正の条件を確認。"
+      },
+      {
+        "page": 11,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-11.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-11.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-11.png",
+        "sha256": "af7ad819b822c1cb53f506aca64325fa40d8b09dce703cd5c58d137c6f1246e2",
+        "images_equal": true,
+        "finding": "索プーリー→リミッタ→入力φ→ばね→関節qという計測位置と、XL430の非電流制御を確認。"
+      },
+      {
+        "page": 12,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-12.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-12.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-12.png",
+        "sha256": "1780a7698ab59a55c37fd996ad98ac1943b30e2d2f7a2d5254f0a1b72914011b",
+        "images_equal": true,
+        "finding": "符号付き抵抗−τs、角度比γ=1/G、ばねと慣性の収支、内部初張力F0の条件を確認。"
+      },
+      {
+        "page": 13,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-13.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-13.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-13.png",
+        "sha256": "6d1a41c12eb7f7ab2c069f22bc7a1255d9a647fc82c0dc1e20e9d96e7ea63d1b",
+        "images_equal": true,
+        "finding": "二溝ドラムと二台配置の図、PCD16、索半径12 mm、残り肉2.6 mm、製造未確定の注記を確認。"
+      },
+      {
+        "page": 14,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-14.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-14.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-14.png",
+        "sha256": "15df005c21bc12369ed4fe5c6e7cdb6e0cf53677f1a577873eba20b634e08177",
+        "images_equal": true,
+        "finding": "行程22.8 mm、角幅1.9 rad、必要速度0.611 rad/s、ばね余長と上流索固着の限界を確認。"
+      },
+      {
+        "page": 15,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-15.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-15.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-15.png",
+        "sha256": "72e51336f9ca97fb817f2b64c0b5c2856dec3e2238cc8f873c27d1ae927b5d6c",
+        "images_equal": true,
+        "finding": "機能接続図と実配線図の区別、a_fの単位、範囲外故障、Goal PWMと位置再読取りを確認。"
+      },
+      {
+        "page": 16,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-16.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-16.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-16.png",
+        "sha256": "8063f9eea14cf9cffdb2efc49fe0d47f995664bffbfdc0cfb62c06fcacb5dc63",
+        "images_equal": true,
+        "finding": "指定運動と一次遅れによる模擬、停止後約0.057 N mの残留、三つの周期と337フレームを確認。"
+      },
+      {
+        "page": 17,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-17.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-17.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-17.png",
+        "sha256": "ebd1c8844dcff0fdee36f310148c92e07abd52d83119c504b3bc7bb20bc08afd",
+        "images_equal": true,
+        "finding": "同条件の左右一致と異条件での差、条件付きトルク・エネルギー・仕事率、Leanの証明範囲を確認。"
+      },
+      {
+        "page": 18,
+        "visually_reviewed": true,
+        "viewed_image": "temp/xl430-evidence/docs-written/candidate/page-18.png",
+        "final_image": "temp/xl430-evidence/integrated/docs/existing/page-18.png",
+        "regenerated_image": "temp/xl430-evidence/integrated/docs/candidate/page-18.png",
+        "sha256": "a6f9862fb4b5c4e69029a5ea87f2042aceda25cf6ea6da2d64ea5f88e45a4c01",
+        "images_equal": true,
+        "finding": "再構成の順序、未実施の物理受入、未確定部品、再生成手順、出典と設計仮定の区別を確認。"
+      }
+    ],
+    "layout_findings": "確認した18頁で、図の切れ、図と本文の重なり、読み取れない数式記号を認めなかった。"
+  },
+  "final_evidence": {
+    "records": [
+      {
+        "path": "temp/xl430-evidence/integrated-01.json",
+        "sha256": "4d178b85252cd834fdb4d6bf7317abcfce89b8040d1fb2a924e964b6ff13a72b"
+      },
+      {
+        "path": "temp/xl430-evidence/integrated/docs/verification.json",
+        "sha256": "c87c12e0ef298430e8df115a2c665c4b187dd99224f36b53a4d636e5898850d2"
+      },
+      {
+        "path": "temp/xl430-evidence/integrated/lean.json",
+        "sha256": "64e9d11ebebcdf7e7af215c478dcc6dedcbd7764402f346745b5fa3d92bfe9d9"
+      },
+      {
+        "path": "temp/xl430-evidence/integrated/media.json",
+        "sha256": "1519b16f35bd8ebd11064754e92214019b912e62afa2c5cd7755e61edf526dd2"
+      }
+    ],
+    "integrated": {
+      "check_id": "xl430-integrated",
+      "started_at_utc": "2026-12-19T06:20:47.328052+00:00",
+      "finished_at_utc": "2026-12-19T06:21:42.880082+00:00",
+      "executed": true,
+      "exit_code": 0,
+      "runner_exit_code": 0,
+      "status": "passed",
+      "completion_eligible": true,
+      "timed_out": false,
+      "validation_errors": []
+    },
+    "docs": {
+      "all_pass": true,
+      "pages": 18,
+      "source_pdf_sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+      "sphinx_exit_code": 0,
+      "sphinx_warnings_are_errors": true,
+      "sphinx_pdf_at_build_sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+      "sphinx_uses_current_pdf": true,
+      "comparison": {
+        "pdf_bytes_equal": false,
+        "page_count_equal": true,
+        "text_equal": true,
+        "all_page_pngs_equal": true,
+        "pages": [
+          {
+            "page": 1,
+            "equal": true
+          },
+          {
+            "page": 2,
+            "equal": true
+          },
+          {
+            "page": 3,
+            "equal": true
+          },
+          {
+            "page": 4,
+            "equal": true
+          },
+          {
+            "page": 5,
+            "equal": true
+          },
+          {
+            "page": 6,
+            "equal": true
+          },
+          {
+            "page": 7,
+            "equal": true
+          },
+          {
+            "page": 8,
+            "equal": true
+          },
+          {
+            "page": 9,
+            "equal": true
+          },
+          {
+            "page": 10,
+            "equal": true
+          },
+          {
+            "page": 11,
+            "equal": true
+          },
+          {
+            "page": 12,
+            "equal": true
+          },
+          {
+            "page": 13,
+            "equal": true
+          },
+          {
+            "page": 14,
+            "equal": true
+          },
+          {
+            "page": 15,
+            "equal": true
+          },
+          {
+            "page": 16,
+            "equal": true
+          },
+          {
+            "page": 17,
+            "equal": true
+          },
+          {
+            "page": 18,
+            "equal": true
+          }
+        ],
+        "accepted": true
+      },
+      "latex_diagnostics": [
+        [],
+        []
+      ],
+      "sources_changed_during_check": [],
+      "reproducibility_boundary": "全18頁の抽出文字とPNG描画が一致。PDFファイルそのもののバイト列一致はfalseであり、バイト同一とは主張しない。"
+    },
+    "lean": {
+      "all_pass": true,
+      "version": "4.19.0",
+      "positive_checks": [
+        {
+          "file": "docs/design/Glove.lean",
+          "sha256": "7388c61f37afc197b782196fa9dcd4934cd6ce8c35581ac955ebbf9e5f2bdae1",
+          "exit_code": 0,
+          "accepted": true,
+          "forbidden_tokens": []
+        },
+        {
+          "file": "docs/design/Mechanism.lean",
+          "sha256": "3934b182e057339e0073a79dc36ce53f2c29fe3fed239d2f9b7280b10336f113",
+          "exit_code": 0,
+          "accepted": true,
+          "forbidden_tokens": []
+        },
+        {
+          "file": "docs/design/XL430.lean",
+          "sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f",
+          "exit_code": 0,
+          "accepted": true,
+          "forbidden_tokens": []
+        }
+      ],
+      "negative_control": {
+        "id": "motor_encoder_mistaken_for_distal_spring_input",
+        "replacement_count": 1,
+        "targets": [
+          {
+            "theorem": "terminal_readings_determine_torque",
+            "span": [
+              135,
+              140
+            ],
+            "error_in_theorem": true
+          },
+          {
+            "theorem": "slipping_limiter_requires_downstream_sensor",
+            "span": [
+              147,
+              152
+            ],
+            "error_in_theorem": true
+          }
+        ],
+        "exit_code": 1,
+        "accepted": true
+      },
+      "sources_unchanged": {
+        "Glove.lean": true,
+        "Mechanism.lean": true,
+        "XL430.lean": true
+      },
+      "proof_boundary": "機種能力、観測条件、整数格子上の条件付き代数を検査。実機校正の真偽、材料、人体、Python実装全体、閉ループ安定性の証明ではない。標準論理の公理依存は残る。"
+    },
+    "media": {
+      "status": "passed",
+      "csv_recomputed_rows": 3370,
+      "samples_per_channel": 337,
+      "max_mirror_torque_difference_nm": 0.0,
+      "max_asymmetric_torque_difference_nm": 0.04000000000000004,
+      "residual_torque_nm": -0.05671306539804032,
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "duration": "14.041667",
+        "nb_read_frames": "337"
+      }
+    },
+    "media_boundary": "親担当の最終検査記録を読み、対象SHAを現行ファイルへ照合。CSV再計算と全動画復号の成功は模擬モデルの物理的正しさの独立実測検証ではない。"
+  },
+  "resolved_final_review_note": {
+    "issue": "PDF更新を行ったdocs-written実行ではSphinxが更新前PDFを読んでいた。",
+    "resolution": "integrated/docs/verification.jsonでSphinxのpdf_at_build_sha256が現行PDFと一致し、最終18頁の文字・PNGも一致したため解決。",
+    "status": "CLOSED"
+  },
+  "unresolved_design_major_count": 0,
+  "unresolved_design_majors": [],
+  "conclusion": "確認した設計範囲に、新たなMajorまたは受入を妨げる資料間矛盾は認めない。物理的未検証事項は設計DoDの合格から除外して明記されている。",
+  "writes_in_this_acceptance_task": [
+    "temp/xl430-evidence/final-design-review.json"
+  ],
+  "git_operations_in_this_acceptance_task": false
+}

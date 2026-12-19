@@ -1,0 +1,53 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-cad-contract",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "docs/design/xl430/cad",
+    "-p",
+    "test_config_contract.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:20:02.036214+00:00",
+  "finished_at_utc": "2026-12-19T06:20:02.202927+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-contract-01.json.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-contract-01.json.stderr.log",
+    "bytes": 1991,
+    "sha256": "8b354668da8c3e51abd3624609b319cd5f22dc1a6b1faa88d3c0ed1ca06c30da"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/cad/build_cad.py",
+      "bytes": 25229,
+      "sha256": "9257cccccad2716a5ea35bc9b56fe9da219b4a21a31cd423904c01fa598aed8e"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/cad/test_config_contract.py",
+      "bytes": 6313,
+      "sha256": "e346aeb2da55312335f62565aba1f75b1334e618e18e0bfcd0caa7056cdaf4c4"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

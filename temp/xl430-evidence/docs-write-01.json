@@ -1,0 +1,59 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-docs",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "docs/design/xl430/check_docs.py",
+    "--out",
+    "temp/xl430-evidence/docs-written",
+    "--write-pdf"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:20:02.068329+00:00",
+  "finished_at_utc": "2026-12-19T06:20:30.556229+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-write-01.json.stdout.log",
+    "bytes": 28584,
+    "sha256": "1e2d6a5c7ac7177996e5a854c1b4e2c4f559973e03d6603f2621473e86e8f550"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-write-01.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf",
+      "bytes": 639055,
+      "sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.tex",
+      "bytes": 25377,
+      "sha256": "95caa0d430af9a08a68edd947311d6caf5e705c9815380aff277f1036ee107b2"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/chapters.tex",
+      "bytes": 19454,
+      "sha256": "83777dea5b0dd217bc495cde7c14a3b2b3c605e0ebbaeb60ee380e5d9a200de7"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/verification.json",
+      "bytes": 28584,
+      "sha256": "1e2d6a5c7ac7177996e5a854c1b4e2c4f559973e03d6603f2621473e86e8f550"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

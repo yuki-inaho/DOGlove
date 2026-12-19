@@ -1,0 +1,147 @@
+{
+  "schema": "doglove-lean-check/1",
+  "started_at": "2026-12-19T06:20:48.947538+00:00",
+  "all_pass": true,
+  "scope": "formal specifications and one retained mutation; not a hardware or stability test",
+  "compiler": {
+    "argv": [
+      "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_s": 0.114803,
+    "stdout": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)\n",
+    "stderr": "",
+    "actual_version": "4.19.0",
+    "expected_version": "4.19.0"
+  },
+  "positive_checks": [
+    {
+      "file": "docs/design/Glove.lean",
+      "sha256": "7388c61f37afc197b782196fa9dcd4934cd6ce8c35581ac955ebbf9e5f2bdae1",
+      "forbidden_tokens": [],
+      "argv": [
+        "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/Glove.lean"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 1.20465,
+      "stdout": "'Glove.bounded' depends on axioms: [propext]\n'Glove.no_pull' depends on axioms: [propext, Quot.sound]\n'Glove.retained' depends on axioms: [propext]\n'Glove.more_capacity' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "executed": true,
+      "unfinished_proof_diagnostic": false,
+      "accepted": true
+    },
+    {
+      "file": "docs/design/Mechanism.lean",
+      "sha256": "3934b182e057339e0073a79dc36ce53f2c29fe3fed239d2f9b7280b10336f113",
+      "forbidden_tokens": [],
+      "argv": [
+        "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/Mechanism.lean"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.748572,
+      "stdout": "'Mechanism.virtual_work' depends on axioms: [propext]\n'Mechanism.free_axis_blocks' depends on axioms: [propext]\n'Mechanism.twenty_one' depends on axioms: [propext]\n'Mechanism.balanced_pair' depends on axioms: [propext, Quot.sound]\n'Mechanism.replaced_motor_breaks_pair' depends on axioms: [propext]\n'Reflection.same_arm' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "executed": true,
+      "unfinished_proof_diagnostic": false,
+      "accepted": true
+    },
+    {
+      "file": "docs/design/XL430.lean",
+      "sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f",
+      "forbidden_tokens": [],
+      "argv": [
+        "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/XL430.lean"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 1.103545,
+      "stdout": "'XL430.terminal_readings_determine_torque' depends on axioms: [propext]\n'XL430.local_coordinate_preserved' depends on axioms: [propext, Quot.sound]\n'XL430.reflected_spring_energy' depends on axioms: [propext]\n'XL430.command_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'XL430.physical_bound_requires_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]\n'XL430.motor_angle_is_not_joint_or_force' does not depend on any axioms\n",
+      "stderr": "",
+      "executed": true,
+      "unfinished_proof_diagnostic": false,
+      "accepted": true
+    }
+  ],
+  "negative_control": {
+    "id": "motor_encoder_mistaken_for_distal_spring_input",
+    "original_sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f",
+    "mutated_sha256": "8133f769607f40a43826fba787361d4c59c1006275743cd2d2a893b9bd0319e6",
+    "replacement_count": 1,
+    "replace_from": "def deflection (s : State) : Int := s.input - s.joint",
+    "replace_to": "def deflection (s : State) : Int := s.motor - s.joint",
+    "expected_result": "nonzero compiler exit with errors in both named observation theorems",
+    "targets": [
+      {
+        "theorem": "terminal_readings_determine_torque",
+        "span": [
+          135,
+          140
+        ],
+        "error_in_theorem": true
+      },
+      {
+        "theorem": "slipping_limiter_requires_downstream_sensor",
+        "span": [
+          147,
+          152
+        ],
+        "error_in_theorem": true
+      }
+    ],
+    "diagnostics": [
+      {
+        "line": 137,
+        "column": 31,
+        "message": "unsolved goals"
+      },
+      {
+        "line": 150,
+        "column": 52,
+        "message": "tactic 'decide' proved that the proposition"
+      },
+      {
+        "line": 169,
+        "column": 51,
+        "message": "tactic 'decide' proved that the proposition"
+      },
+      {
+        "line": 171,
+        "column": 58,
+        "message": "tactic 'decide' proved that the proposition"
+      },
+      {
+        "line": 227,
+        "column": 64,
+        "message": "tactic 'decide' proved that the proposition"
+      },
+      {
+        "line": 329,
+        "column": 45,
+        "message": "tactic 'decide' proved that the proposition"
+      }
+    ],
+    "argv": [
+      "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+      "/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "elapsed_s": 1.124492,
+    "stdout": "/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:137:31: error: unsolved goals\nk : Nat\ns t : State\ninputSame : s.input = t.input\njointSame : s.joint = t.joint\n⊢ ↑k * (s.motor - t.joint) = ↑k * (t.motor - t.joint)\n/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:150:52: error: tactic 'decide' proved that the proposition\n  { motor := 250, beforeLimiter := 250, input := 250, joint := 0 }.motor =\n      { motor := 250, beforeLimiter := 250, input := 100, joint := 0 }.motor ∧\n    { motor := 250, beforeLimiter := 250, input := 250, joint := 0 }.beforeLimiter =\n        { motor := 250, beforeLimiter := 250, input := 100, joint := 0 }.beforeLimiter ∧\n      { motor := 250, beforeLimiter := 250, input := 250, joint := 0 }.joint =\n          { motor := 250, beforeLimiter := 250, input := 100, joint := 0 }.joint ∧\n        torque 400 { motor := 250, beforeLimiter := 250, input := 250, joint := 0 } ≠\n          torque 400 { motor := 250, beforeLimiter := 250, input := 100, joint := 0 }\nis false\n/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:169:51: error: tactic 'decide' proved that the proposition\n  torque 400 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 } = 100000\nis false\n/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:171:58: error: tactic 'decide' proved that the proposition\n  twiceEnergy 400 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 } = 25000000\nis false\n/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:227:64: error: tactic 'decide' proved that the proposition\n  torque 400 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 } ≠\n    torque 200 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 }\nis false\n/tmp/doglove-lean-negative-9pyr0dyv/WrongMotorObservation.lean:329:45: error: tactic 'decide' proved that the proposition\n  command disabled 30000 0 = 0 ∧\n    torque 400 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 } = 100000 ∧\n      0 < twiceEnergy 400 { motor := 0, beforeLimiter := 0, input := 250, joint := 0 }\nis false\n'XL430.terminal_readings_determine_torque' depends on axioms: [sorryAx]\n'XL430.local_coordinate_preserved' depends on axioms: [propext, Quot.sound]\n'XL430.reflected_spring_energy' depends on axioms: [propext]\n'XL430.command_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'XL430.physical_bound_requires_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]\n'XL430.motor_angle_is_not_joint_or_force' does not depend on any axioms\n",
+    "stderr": "",
+    "accepted": true
+  },
+  "sources_unchanged": {
+    "Glove.lean": true,
+    "Mechanism.lean": true,
+    "XL430.lean": true
+  },
+  "finished_at": "2026-12-19T06:20:53.262304+00:00"
+}

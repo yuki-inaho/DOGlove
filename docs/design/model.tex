@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=23mm]{geometry}
-\usepackage{amsmath,amssymb,fontspec,xcolor}
+\usepackage{amsmath,amssymb,fontspec,xcolor,graphicx}
+\usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \definecolor{rust}{HTML}{C45226}
@@ -472,4 +473,6 @@ $R'=SRS$。$S$ 単独は回転行列ではない。
 同じ世界座標の壁を据え置いた場合や、片手だけモーターを弱くした場合に
 同じ応答を要求しない。実機は索の巻き方向、センサ極性、零点、摩擦を左右で
 独立に校正する。鏡映したCADだけでは装着者の左右差を補償できない。
+\IfFileExists{docs/design/xl430/chapters.tex}{\def\xlbase{docs/design/xl430}}{\def\xlbase{xl430}}
+\input{\xlbase/chapters.tex}
 \end{document}

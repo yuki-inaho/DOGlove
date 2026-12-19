@@ -1,0 +1,830 @@
+{
+  "cli": "solidcraft-cli 0.64.0",
+  "official_archive_sha256": "0cb7b6643b3b9157b8c6ea21a2a1d733bdb0fe4c1ca83aa8bd62b0b30dac5d0e",
+  "source_config": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/config.json",
+  "source_config_sha256": "ef29c4ae6d56dec50ab40c77f0c3e1b9281e00792c461edeb9b5333ee7499920",
+  "geometry_contract": {
+    "supported_motor_model_labels": [
+      "XL430-W250-T",
+      "XL430-W250-T / deliberately lower configured speed"
+    ],
+    "motor_and_joint_effective_radius_m": 0.012,
+    "configuration_scope": "finger identities and selection; fixed XL430 reference geometry",
+    "drum_r13_scope": "isolated shape-editing example, not shared-config support"
+  },
+  "geometry_tolerance_mm": 0.001,
+  "results": {
+    "drum": {
+      "closed_bodies": 1,
+      "holes": [
+        [
+          -8.0,
+          0.0,
+          2.2
+        ],
+        [
+          0.0,
+          -8.0,
+          2.2
+        ],
+        [
+          0.0,
+          0.0,
+          8.4
+        ],
+        [
+          0.0,
+          8.0,
+          2.2
+        ],
+        [
+          8.0,
+          0.0,
+          2.2
+        ]
+      ],
+      "groove_edge_z_mm": [
+        2.0,
+        3.0,
+        5.0,
+        6.0
+      ],
+      "groove_radius_mm": 11.7,
+      "outside_web_mm": 2.6,
+      "inside_web_mm": 2.7,
+      "strength_tested": false,
+      "status": "PASS",
+      "snapshot": {
+        "width": 1100,
+        "height": 720,
+        "rgb_range": [
+          24,
+          247
+        ],
+        "uniform_failure_rejected": true,
+        "visual_review_required": true
+      }
+    },
+    "drum_r13": {
+      "closed_bodies": 1,
+      "holes": [
+        [
+          -8.0,
+          0.0,
+          2.2
+        ],
+        [
+          0.0,
+          -8.0,
+          2.2
+        ],
+        [
+          0.0,
+          0.0,
+          8.4
+        ],
+        [
+          0.0,
+          8.0,
+          2.2
+        ],
+        [
+          8.0,
+          0.0,
+          2.2
+        ]
+      ],
+      "groove_edge_z_mm": [
+        2.0,
+        3.0,
+        5.0,
+        6.0
+      ],
+      "groove_radius_mm": 12.7,
+      "outside_web_mm": 3.6,
+      "inside_web_mm": 2.7,
+      "strength_tested": false,
+      "status": "PASS"
+    },
+    "drum_r10_negative": {
+      "rejected": true,
+      "reason": "Proposed 2 mm radial web requirement not met",
+      "outside_web_mm": 0.6
+    },
+    "layout_1": {
+      "finger_mapping": [
+        {
+          "name": "thumb",
+          "physical_id": 0,
+          "bus_id": 10
+        }
+      ],
+      "case_centres_x_mm": [
+        0.0
+      ],
+      "pitch_mm": 48.0,
+      "closed_bodies": 6,
+      "all_body_bboxes_checked": true,
+      "base_width_mm": 48.0,
+      "base_depth_mm": 92.9,
+      "front_clearance_mm": 2.0,
+      "rear_clearance_mm": 2.0,
+      "interference": {
+        "boolean_ms": 47.079,
+        "budget_exceeded": false,
+        "budget_s": 240.0,
+        "checked": 6,
+        "count": 0,
+        "interferences": [],
+        "ms": 40.972,
+        "pairs_candidate": 2,
+        "pairs_cleared": 0,
+        "pairs_excluded": 0,
+        "pairs_intersected": 2,
+        "pairs_not_checked": 0,
+        "skipped_pairs": 0,
+        "slowest": [
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_FrontHorn",
+            "boolean_ms": 32.729,
+            "ms": 32.799,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_RearHorn",
+            "boolean_ms": 14.35,
+            "ms": 14.38,
+            "tessellate_ms": 0.0
+          }
+        ],
+        "tessellate_ms": 0.0,
+        "threads": 2,
+        "truncated": false,
+        "unchecked": []
+      },
+      "status": "PASS",
+      "manufacturing_release": false,
+      "snapshot": {
+        "width": 1100,
+        "height": 720,
+        "rgb_range": [
+          18,
+          247
+        ],
+        "uniform_failure_rejected": true,
+        "visual_review_required": true
+      }
+    },
+    "layout_2": {
+      "finger_mapping": [
+        {
+          "name": "thumb",
+          "physical_id": 0,
+          "bus_id": 10
+        },
+        {
+          "name": "ring",
+          "physical_id": 3,
+          "bus_id": 13
+        }
+      ],
+      "case_centres_x_mm": [
+        -24.0,
+        24.0
+      ],
+      "pitch_mm": 48.0,
+      "closed_bodies": 11,
+      "all_body_bboxes_checked": true,
+      "base_width_mm": 96.0,
+      "base_depth_mm": 92.9,
+      "front_clearance_mm": 2.0,
+      "rear_clearance_mm": 2.0,
+      "interference": {
+        "boolean_ms": 30.892,
+        "budget_exceeded": false,
+        "budget_s": 240.0,
+        "checked": 11,
+        "count": 0,
+        "interferences": [],
+        "ms": 26.418,
+        "pairs_candidate": 4,
+        "pairs_cleared": 0,
+        "pairs_excluded": 0,
+        "pairs_intersected": 4,
+        "pairs_not_checked": 0,
+        "skipped_pairs": 0,
+        "slowest": [
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_RearHorn",
+            "boolean_ms": 8.909,
+            "ms": 8.919,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_RearHorn",
+            "boolean_ms": 7.452,
+            "ms": 7.475,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_FrontHorn",
+            "boolean_ms": 7.33,
+            "ms": 7.341,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_FrontHorn",
+            "boolean_ms": 7.201,
+            "ms": 7.229,
+            "tessellate_ms": 0.0
+          }
+        ],
+        "tessellate_ms": 0.0,
+        "threads": 4,
+        "truncated": false,
+        "unchecked": []
+      },
+      "status": "PASS",
+      "manufacturing_release": false,
+      "snapshot": {
+        "width": 1100,
+        "height": 720,
+        "rgb_range": [
+          18,
+          247
+        ],
+        "uniform_failure_rejected": true,
+        "visual_review_required": true
+      }
+    },
+    "layout_5": {
+      "finger_mapping": [
+        {
+          "name": "thumb",
+          "physical_id": 0,
+          "bus_id": 10
+        },
+        {
+          "name": "index",
+          "physical_id": 1,
+          "bus_id": 11
+        },
+        {
+          "name": "middle",
+          "physical_id": 2,
+          "bus_id": 12
+        },
+        {
+          "name": "ring",
+          "physical_id": 3,
+          "bus_id": 13
+        },
+        {
+          "name": "pinky",
+          "physical_id": 4,
+          "bus_id": 14
+        }
+      ],
+      "case_centres_x_mm": [
+        -96.0,
+        -48.0,
+        0.0,
+        48.0,
+        96.0
+      ],
+      "pitch_mm": 48.0,
+      "closed_bodies": 26,
+      "all_body_bboxes_checked": true,
+      "base_width_mm": 240.0,
+      "base_depth_mm": 92.9,
+      "front_clearance_mm": 2.0,
+      "rear_clearance_mm": 2.0,
+      "interference": {
+        "boolean_ms": 94.644,
+        "budget_exceeded": false,
+        "budget_s": 240.0,
+        "checked": 26,
+        "count": 0,
+        "interferences": [],
+        "ms": 34.809,
+        "pairs_candidate": 10,
+        "pairs_cleared": 0,
+        "pairs_excluded": 0,
+        "pairs_intersected": 10,
+        "pairs_not_checked": 0,
+        "skipped_pairs": 0,
+        "slowest": [
+          {
+            "a": "middle_phys2_bus12_Case",
+            "b": "middle_phys2_bus12_RearHorn",
+            "boolean_ms": 13.71,
+            "ms": 13.717,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_RearHorn",
+            "boolean_ms": 11.313,
+            "ms": 11.32,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_FrontHorn",
+            "boolean_ms": 9.427,
+            "ms": 9.48,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_RearHorn",
+            "boolean_ms": 9.431,
+            "ms": 9.438,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "index_phys1_bus11_Case",
+            "b": "index_phys1_bus11_FrontHorn",
+            "boolean_ms": 9.369,
+            "ms": 9.384,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "index_phys1_bus11_Case",
+            "b": "index_phys1_bus11_RearHorn",
+            "boolean_ms": 9.301,
+            "ms": 9.361,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "middle_phys2_bus12_Case",
+            "b": "middle_phys2_bus12_FrontHorn",
+            "boolean_ms": 9.298,
+            "ms": 9.307,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_FrontHorn",
+            "boolean_ms": 9.09,
+            "ms": 9.102,
+            "tessellate_ms": 0.0
+          }
+        ],
+        "tessellate_ms": 0.0,
+        "threads": 9,
+        "truncated": false,
+        "unchecked": []
+      },
+      "status": "PASS",
+      "manufacturing_release": false,
+      "snapshot": {
+        "width": 1100,
+        "height": 720,
+        "rgb_range": [
+          18,
+          247
+        ],
+        "uniform_failure_rejected": true,
+        "visual_review_required": true
+      }
+    },
+    "layout_2_p56": {
+      "finger_mapping": [
+        {
+          "name": "thumb",
+          "physical_id": 0,
+          "bus_id": 10
+        },
+        {
+          "name": "ring",
+          "physical_id": 3,
+          "bus_id": 13
+        }
+      ],
+      "case_centres_x_mm": [
+        -28.0,
+        28.0
+      ],
+      "pitch_mm": 56,
+      "closed_bodies": 11,
+      "all_body_bboxes_checked": true,
+      "base_width_mm": 104.0,
+      "base_depth_mm": 92.9,
+      "front_clearance_mm": 2.0,
+      "rear_clearance_mm": 2.0,
+      "interference": {
+        "boolean_ms": 32.156,
+        "budget_exceeded": false,
+        "budget_s": 240.0,
+        "checked": 11,
+        "count": 0,
+        "interferences": [],
+        "ms": 19.774,
+        "pairs_candidate": 4,
+        "pairs_cleared": 0,
+        "pairs_excluded": 0,
+        "pairs_intersected": 4,
+        "pairs_not_checked": 0,
+        "skipped_pairs": 0,
+        "slowest": [
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_FrontHorn",
+            "boolean_ms": 8.497,
+            "ms": 8.523,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_FrontHorn",
+            "boolean_ms": 8.455,
+            "ms": 8.463,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "thumb_phys0_bus10_Case",
+            "b": "thumb_phys0_bus10_RearHorn",
+            "boolean_ms": 7.651,
+            "ms": 7.678,
+            "tessellate_ms": 0.0
+          },
+          {
+            "a": "ring_phys3_bus13_Case",
+            "b": "ring_phys3_bus13_RearHorn",
+            "boolean_ms": 7.552,
+            "ms": 7.565,
+            "tessellate_ms": 0.0
+          }
+        ],
+        "tessellate_ms": 0.0,
+        "threads": 4,
+        "truncated": false,
+        "unchecked": []
+      },
+      "status": "PASS",
+      "manufacturing_release": false
+    },
+    "pitch_negative": {
+      "rejected": true,
+      "reason": "Pitch leaves less than the proposed 8 mm service gap"
+    },
+    "duplicate_physical_ids_negative": {
+      "rejected": true,
+      "reason": "Physical IDs must be unique"
+    },
+    "duplicate_bus_ids_negative": {
+      "rejected": true,
+      "reason": "Bus IDs must be unique"
+    }
+  },
+  "physical_validation": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/cad/drum.json",
+        "--param",
+        "effective_r=12",
+        "--param-check",
+        "strict",
+        "--save",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.step",
+        "inspect.holes",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.sc",
+        "--param",
+        "effective_r=13",
+        "--param-check",
+        "strict",
+        "--save",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum_r13.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum_r13.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum_r13.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum_r13.step",
+        "inspect.holes",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "snapshot",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.png",
+        "--width",
+        "1100",
+        "--height",
+        "720",
+        "--view",
+        "iso",
+        "--no-grid",
+        "--no-axes"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/drum.sc",
+        "--param",
+        "effective_r=10",
+        "--out",
+        "/tmp/xl430-cad-negative-wfhl4dby/drum_r10.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/tmp/xl430-cad-negative-wfhl4dby/drum_r10.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/tmp/xl430-cad-negative-wfhl4dby/drum_r10.step",
+        "inspect.holes",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.json",
+        "--param-check",
+        "strict",
+        "--save",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.step",
+        "inspect.interference",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "snapshot",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_1.png",
+        "--width",
+        "1100",
+        "--height",
+        "720",
+        "--view",
+        "iso",
+        "--no-grid",
+        "--no-axes"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.json",
+        "--param-check",
+        "strict",
+        "--save",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.step",
+        "inspect.interference",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "snapshot",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.png",
+        "--width",
+        "1100",
+        "--height",
+        "720",
+        "--view",
+        "iso",
+        "--no-grid",
+        "--no-axes"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.json",
+        "--param-check",
+        "strict",
+        "--save",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.step",
+        "inspect.interference",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "snapshot",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.sc",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_5.png",
+        "--width",
+        "1100",
+        "--height",
+        "720",
+        "--view",
+        "iso",
+        "--no-grid",
+        "--no-axes"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "run",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2.sc",
+        "--param",
+        "pitch=56",
+        "--out",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2_p56.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "eval",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2_p56.step"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+        "exec",
+        "--in",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/cad-final/layout_2_p56.step",
+        "inspect.interference",
+        "{}"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ]
+}

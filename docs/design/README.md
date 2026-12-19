@@ -6,6 +6,11 @@
 
 CAD手順はリポジトリ直下の `skills/doglove-solidcraft/SKILL.md` を参照。
 
+**XL430を使う場合：** [弾性出力を含む派生設計](xl430/README.md)を参照してください。
+XL430は電流制御に対応しないため、出力側のばねと直接角度計測を追加しています。
+PDFの11〜18頁に構成、寸法、反力、通信、左右対称性、未実測の受入条件をまとめました。
+[XL430の説明動画](xl430/demo.mp4)・[追加のLean仕様](XL430.lean)・[寸法検討CAD](xl430/cad/README.md)も再生成できます。
+
 基準は [DOGlove 66c6f6a](https://github.com/yuki-inaho/DOGlove/tree/66c6f6a21c4977912d0e596669ca704f7a98c59d) と [論文 v1](https://arxiv.org/html/2502.07730v1) IV–V。以下の「原機」は資料から復元した判断。「提案」は無通電で再現する設計仕様で、公開ドライバには未接続。
 
 ## ADR 01　指を単位に計測と駆動を分ける（原機）

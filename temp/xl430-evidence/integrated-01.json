@@ -1,0 +1,59 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-integrated",
+  "argv": [
+    "bash",
+    "docs/design/xl430/rebuild.sh",
+    "--lean",
+    "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean",
+    "--solidcraft",
+    "/workspace/scratch/5155fb5a1459/solidcraft_cli_064/solidcraft-cli-0.64.0-linux-x86_64/solidcraft-cli",
+    "--out",
+    "temp/xl430-evidence/integrated"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:20:47.328052+00:00",
+  "finished_at_utc": "2026-12-19T06:21:42.880082+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/integrated-01.json.stdout.log",
+    "bytes": 222,
+    "sha256": "1079106842f37ef36e66be29033e6f9efb0b32208f3f49d8d5d6f14d540d4dd1"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/integrated-01.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/rebuild.sh",
+      "bytes": 3810,
+      "sha256": "283cbd0ed1e94ed7bd7d5f854600d2c63193007b8d416cb8134819aa307efee2"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/integrated/docs/verification.json",
+      "bytes": 30186,
+      "sha256": "c87c12e0ef298430e8df115a2c665c4b187dd99224f36b53a4d636e5898850d2"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/integrated/media.json",
+      "bytes": 2771,
+      "sha256": "1519b16f35bd8ebd11064754e92214019b912e62afa2c5cd7755e61edf526dd2"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/integrated/lean.json",
+      "bytes": 8053,
+      "sha256": "64e9d11ebebcdf7e7af215c478dcc6dedcbd7764402f346745b5fa3d92bfe9d9"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

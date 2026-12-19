@@ -1,0 +1,80 @@
+{
+  "schema": "xl430-media-verification/1",
+  "status": "passed",
+  "source_dir": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430",
+  "sha_matches": {
+    "config.json": "ef29c4ae6d56dec50ab40c77f0c3e1b9281e00792c461edeb9b5333ee7499920",
+    "study.py": "9182f14b009234672d132fe829fd411dcf921de9f8d895af792110b2b834b963",
+    "generate.py": "971aae01723e40ac450ddb1354ba8e53bf761a856e923e4625ea04ddc6244d94",
+    "demo.csv": "70e157f062b383f55fab129db55de7b1ff601c87a32194c7d6340c12657670a6",
+    "demo.mp4": "6a61a32088837f94e087919272ebaa9f2860e4571f88cd66b0fe72e9e3527d05"
+  },
+  "csv_recomputed_rows": 3370,
+  "physical_fingers": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "channels": 10,
+  "samples_per_channel": 337,
+  "max_mirror_torque_difference_nm": 0.0,
+  "max_asymmetric_torque_difference_nm": 0.04000000000000004,
+  "residual_torque_nm": -0.05671306539804032,
+  "video": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "duration": "14.041667",
+    "nb_read_frames": "337"
+  },
+  "subprocess_receipts": [
+    {
+      "argv": [
+        "/usr/bin/ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v",
+        "-count_frames",
+        "-show_entries",
+        "stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_read_frames,duration",
+        "-of",
+        "json",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/demo.mp4"
+      ],
+      "returncode": 0,
+      "stdout": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"h264\",\n            \"width\": 1280,\n            \"height\": 720,\n            \"r_frame_rate\": \"24/1\",\n            \"avg_frame_rate\": \"24/1\",\n            \"duration\": \"14.041667\",\n            \"nb_read_frames\": \"337\"\n        }\n    ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/demo.mp4",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-f",
+        "null",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "coverage": [
+    "Version/hash consistency, every CSV field, physical IDs, original/mirrored channels",
+    "ffprobe actually counts frames; ffmpeg decodes the entire video with errors fatal",
+    "Single/pair/five variants and exchanged-motor behavior are covered by test_study.py",
+    "Recomputation uses the same synthetic model, not independent physical measurements",
+    "Visual readability is reviewed separately using generated PNG keyframes"
+  ]
+}

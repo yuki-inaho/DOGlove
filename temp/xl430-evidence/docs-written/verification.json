@@ -1,0 +1,689 @@
+{
+  "schema": "doglove-docs-verification/1",
+  "status": "PASS",
+  "all_pass": true,
+  "started_at": "2026-12-19T06:20:02.131263+00:00",
+  "repo_root": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "output": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written",
+  "write_pdf_requested": true,
+  "commands": [
+    {
+      "label": "probe-xelatex-fmt",
+      "argv": [
+        "kpsewhich",
+        "xelatex.fmt"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:02.177047+00:00",
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_s": 0.003726,
+      "stdout_log": "logs/01-probe-xelatex-fmt.stdout.txt",
+      "stderr_log": "logs/01-probe-xelatex-fmt.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "probe-fontspec-sty",
+      "argv": [
+        "kpsewhich",
+        "fontspec.sty"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:02.181234+00:00",
+      "exit_code": 1,
+      "timed_out": false,
+      "elapsed_s": 0.003456,
+      "stdout_log": "logs/02-probe-fontspec-sty.stdout.txt",
+      "stderr_log": "logs/02-probe-fontspec-sty.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-xelatex-format",
+      "argv": [
+        "xelatex",
+        "-ini",
+        "-etex",
+        "-jobname=xelatex",
+        "-interaction=nonstopmode",
+        "-output-directory=/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/formats",
+        "xelatex.ini"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design",
+      "environment_overrides": {
+        "TEXMF": "{/usr/share/texmf,/usr/share/texlive/texmf-dist}",
+        "FONTCONFIG_FILE": "/etc/fonts/fonts.conf"
+      },
+      "started_at": "2026-12-19T06:20:02.185167+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 7.325145,
+      "stdout_log": "logs/03-build-xelatex-format.stdout.txt",
+      "stderr_log": "logs/03-build-xelatex-format.stderr.txt",
+      "stdout_sha256": "e42ac7fa1e62fcf77e6edf5d71c418cf75adfc78a5bf8b6da2adddf48615b948",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "xelatex-pass-1",
+      "argv": [
+        "xelatex",
+        "-fmt=/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/formats/xelatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-output-directory=/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written",
+        "model.tex"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design",
+      "environment_overrides": {
+        "TEXMF": "{/usr/share/texmf,/usr/share/texlive/texmf-dist}",
+        "FONTCONFIG_FILE": "/etc/fonts/fonts.conf"
+      },
+      "started_at": "2026-12-19T06:20:09.518021+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 7.38947,
+      "stdout_log": "logs/04-xelatex-pass-1.stdout.txt",
+      "stderr_log": "logs/04-xelatex-pass-1.stderr.txt",
+      "stdout_sha256": "74d9acf39ad1aabf660e23788b167c6b74923d6ae888e96d0c2305352840050b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "xelatex-pass-2",
+      "argv": [
+        "xelatex",
+        "-fmt=/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/formats/xelatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-output-directory=/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written",
+        "model.tex"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design",
+      "environment_overrides": {
+        "TEXMF": "{/usr/share/texmf,/usr/share/texlive/texmf-dist}",
+        "FONTCONFIG_FILE": "/etc/fonts/fonts.conf"
+      },
+      "started_at": "2026-12-19T06:20:16.916065+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 6.087815,
+      "stdout_log": "logs/05-xelatex-pass-2.stdout.txt",
+      "stderr_log": "logs/05-xelatex-pass-2.stderr.txt",
+      "stdout_sha256": "50904f79ec5914411eed12ebef953838d0b385c2d9fcb4c65a68fb86a88adc8b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-pdfinfo",
+      "argv": [
+        "pdfinfo",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/model.pdf"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:23.010514+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.023607,
+      "stdout_log": "logs/06-candidate-pdfinfo.stdout.txt",
+      "stderr_log": "logs/06-candidate-pdfinfo.stderr.txt",
+      "stdout_sha256": "d42fde5ea76ac6518b769fe59ca1a8d07090304ce6d6957410db18ae6b0cd1d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "candidate-pdftotext",
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/model.pdf",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/candidate/text.txt"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:23.034714+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.082279,
+      "stdout_log": "logs/07-candidate-pdftotext.stdout.txt",
+      "stderr_log": "logs/07-candidate-pdftotext.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "55d7b7be5a3e6989ca7e19d123a6dd90e675efd4bb1f618f82fb92dcd59067f4"
+    },
+    {
+      "label": "candidate-render-all-pages",
+      "argv": [
+        "pdftoppm",
+        "-r",
+        "85",
+        "-png",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/model.pdf",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/candidate/page"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:23.117601+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 3.333185,
+      "stdout_log": "logs/08-candidate-render-all-pages.stdout.txt",
+      "stderr_log": "logs/08-candidate-render-all-pages.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "55d7b7be5a3e6989ca7e19d123a6dd90e675efd4bb1f618f82fb92dcd59067f4"
+    },
+    {
+      "label": "existing-pdfinfo",
+      "argv": [
+        "pdfinfo",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:26.461624+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.022474,
+      "stdout_log": "logs/09-existing-pdfinfo.stdout.txt",
+      "stderr_log": "logs/09-existing-pdfinfo.stderr.txt",
+      "stdout_sha256": "fdd5c57a4f8413365dc1161f9ebf3eee92baa84c034e155faeddd44b616c7507",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "existing-pdftotext",
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "-enc",
+        "UTF-8",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/existing/text.txt"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:26.484639+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 0.049822,
+      "stdout_log": "logs/10-existing-pdftotext.stdout.txt",
+      "stderr_log": "logs/10-existing-pdftotext.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "existing-render-all-pages",
+      "argv": [
+        "pdftoppm",
+        "-r",
+        "85",
+        "-png",
+        "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/existing/page"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:26.534917+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 1.50516,
+      "stdout_log": "logs/11-existing-render-all-pages.stdout.txt",
+      "stderr_log": "logs/11-existing-render-all-pages.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "sphinx-strict-html",
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--with",
+        "sphinx==8.2.3",
+        "--with",
+        "myst-parser==4.0.1",
+        "--with",
+        "furo==2024.8.6",
+        "sphinx-build",
+        "-q",
+        "-W",
+        "-b",
+        "html",
+        "docs",
+        "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/html"
+      ],
+      "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+      "environment_overrides": {},
+      "started_at": "2026-12-19T06:20:28.044082+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_s": 2.416878,
+      "stdout_log": "logs/12-sphinx-strict-html.stdout.txt",
+      "stderr_log": "logs/12-sphinx-strict-html.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Typesetting, all-page reproducibility, and strict documentation build; not physical validation",
+  "source_sha256": {
+    "docs/_static/firmware/clock_tree.jpg": "acf805c15c8fc31cdd81e84932148f188ce370dc764493fc50f206fefa2cb897",
+    "docs/_static/firmware/pin_allocation.jpg": "5b0575da5769f02c84c71ecef9c8758dcd0f5763d25a3816095b934c49315f79",
+    "docs/_static/hardware/1_import_project.jpg": "260663e11c2436e8a1e2283052db0ca400b324c533cad2e819b95f6488bf7895",
+    "docs/_static/hardware/2_project_setting.jpg": "b3d02762557424fb0fcb26af65ec6d27ed6cffe8ffaf924ee49a8478b223aebc",
+    "docs/_static/hardware/3_import_setting.jpg": "dfc65e02099f2bb685ff697bfd58ac1265008a45dc132e41c16d190c2926db6d",
+    "docs/_static/hardware/4_project_preview.jpg": "26278b4e8610a71965d52d3e2e7915b52ceba75e654786878af3f27dca6979b2",
+    "docs/_static/hardware/SCH_DOGlove_MainCircuit.pdf": "2ee611c4a39368b76c5ad611c0bdcb396964892377bd366d6778faaf1d30ea27",
+    "docs/_static/hardware/onshape_model.jpg": "35962c9a073cd2f5bc4ea168d57b707e1dd3963b9c5d6e3ab49bf333deb46ffa",
+    "docs/_static/logo.png": "165dc670712e5bcb0391f84a61b8c20d728759fcefd74526f93c0665c337c71f",
+    "docs/_static/quick_start/3d_print/1_makerworld.jpg": "d5bdee14c9b9aebbf00ee230a42e0bcdae75db42b858e81e3de7474e7fed631a",
+    "docs/_static/quick_start/firmware/stlink.jpg": "2a7798b98f180fb5765c9204c47ae4a1b7d3a2fbbd7247b5f1241c5f044a2d76",
+    "docs/_static/quick_start/move/encoder_connection.jpg": "1aa18fa900eccf3cabad534b0cd76fcba47dd712eaeeb49f326f385ebdf3f93d",
+    "docs/_static/quick_start/move/h6h7.jpg": "7d99294839c2b83728c0366bfa19a893181b4ca32c90b53a8ec7b2d1b6173181",
+    "docs/_static/quick_start/move/power.jpg": "9dc4612baf85889e3cd4bcbed40f563e93aa14fa975c58ee8d3b142affa90a29",
+    "docs/_static/quick_start/move/servo_connection.jpg": "1023a441b71c6204a43dfacd1c86f61c45eaebd005e15c28b0150ef2072ed2b2",
+    "docs/_static/quick_start/move/status_led.jpg": "b8b14c5e6ba024399ce26f1a7af523a56ce6476ec90436eab55b6c07f8cf0c28",
+    "docs/_static/quick_start/move/u2d2_connection.jpg": "5d993ef996e7702b783040baaf31f89b3ae29fa6b121391f5343bbc0f861d02e",
+    "docs/_static/quick_start/pcba/1_add_gerber.jpg": "c4fbc69114fd4bb0ff57c0a3b5609d84b5da06cb1593bb53b2098fdbd84b27c6",
+    "docs/_static/quick_start/pcba/2_pcba.jpg": "1295cb8f951a935a2b69b0d07f2fd939261377e6252337c5a61c40df9b880a77",
+    "docs/_static/quick_start/pcba/3_add_bom_pp.jpg": "5ebdf6631e0b83d2b6ae735c409ac490f313533df27f1f965b27b1e44d4f4c1a",
+    "docs/_static/quick_start/pcba/4_check_bom.jpg": "9eafeb5024b53b6dd9ff8004d56bbf09bf227284e3e5688c4f6432402268a5e7",
+    "docs/_static/quick_start/pcba/5_nc.jpg": "9aac9a9c7d8eb5e16bf3487f70e2fd4342b4206d498c5dd7cc89f6d1471b1914",
+    "docs/_static/quick_start/pcba/6_place_order.jpg": "b17db040e67ae8ab7fc07633319e022259ab4a4490481d2f2134d3e88a6be496",
+    "docs/chapters/getting_started.md": "550e2674ea3569bc8411cceb15be75ac0ee063dd983c80ce04d5a1ad37b99f08",
+    "docs/chapters/the_firmware.md": "93d6734e587705d1d3ee5644f14dce2e55e80f69a6ecf7c298605d3f7db54b09",
+    "docs/chapters/the_hardware.md": "10a3ef8abc7ce3d8e7c4b7ad382f38bcf28dad28f03afd28494638d6db6474ac",
+    "docs/chapters/the_software.md": "3d44120111abbfbbd197013ddc0d9fb85ab9b8170fec1a6b6cc4a7e36f453ef7",
+    "docs/conf.py": "76c944c48958e132947094ba443ec496b9e275c5e520025f0b89d95597c5cb4a",
+    "docs/design/README.md": "f1e2a3a55e0d7b5188950dd4bbb83570bae914c1886334975fcaf9903ae821e9",
+    "docs/design/check_fk.py": "a4cbed404bd57b295cd4ddc133345ba0068b6cc479e3fdb8b1535379c41ba2a4",
+    "docs/design/demo.py": "fff3ec366721c25c54547ebb2a4713b58d14e0f2a3bc7e2fb6278ed45e49efd5",
+    "docs/design/mirror.py": "fcc3e9033d74a5733412cd40960af2a7c27c8e1dbc5da5982f6a39266b59be28",
+    "docs/design/model.pdf": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b",
+    "docs/design/model.py": "ebec780b831d38b0ded498591957cbcd0f96e94371532f6f3f86242e8a97b65e",
+    "docs/design/model.tex": "95caa0d430af9a08a68edd947311d6caf5e705c9815380aff277f1036ee107b2",
+    "docs/design/review.md": "b4b1d3b57cd9b7ebaa164184440779250d89408013acfdccd149a09ce1adbf1f",
+    "docs/design/test_model.py": "c3460c388d432ba5f8a1f79b5b27b9fe44ea8d2c5af8f1acfa5389c9b660776a",
+    "docs/design/test_motion.py": "6b91f7b4c5b43844593458b26ed33c4e696ddebddb9ab1c70df0db2ebe2d2fa2",
+    "docs/design/xl430/README.md": "d4c4bdf1c6a844852ddb6df1aba7d359483517957ffe2e1768567bb160c88470",
+    "docs/design/xl430/cad/README.md": "a06b148e6d1adb54523ae34a104c18b04cf97172e80dbfece2ac160434f05398",
+    "docs/design/xl430/cad/build_cad.py": "9257cccccad2716a5ea35bc9b56fe9da219b4a21a31cd423904c01fa598aed8e",
+    "docs/design/xl430/cad/generated/drum.png": "a32a9c93844ceae02a131bb1650aae0ad96911892b473bcf6fc00aa21691b851",
+    "docs/design/xl430/cad/generated/layout_1.png": "28cbf866417ab43567aec651261e7c05ad04ef6096bf98e9915306c2ead65735",
+    "docs/design/xl430/cad/generated/layout_2.png": "3ec1d8028a4d348ec21a5c1d7db708579b4755a1d9a85593a6474268bdc70721",
+    "docs/design/xl430/cad/generated/layout_5.png": "805584564d602692f45ecc5ef8cebbd6f7cfada53a310796c0347adabcc45f3b",
+    "docs/design/xl430/cad/test_config_contract.py": "e346aeb2da55312335f62565aba1f75b1334e618e18e0bfcd0caa7056cdaf4c4",
+    "docs/design/xl430/chapters.tex": "83777dea5b0dd217bc495cde7c14a3b2b3c605e0ebbaeb60ee380e5d9a200de7",
+    "docs/design/xl430/check_docs.py": "e9ed2f49fcb9a1d69f9e05c00dafd3e1a8014934555b602ecd8a2292eadd29fd",
+    "docs/design/xl430/check_lean.py": "f4c8f394573e94c46a427575f524b3ae70c804aa9b2a96a8a608ea22777746a3",
+    "docs/design/xl430/check_media.py": "9b17cda6b9da53896c4097fd7ebad12055ddc049859fe6b73a8ed066aa02c273",
+    "docs/design/xl430/generate.py": "971aae01723e40ac450ddb1354ba8e53bf761a856e923e4625ea04ddc6244d94",
+    "docs/design/xl430/generated/architecture.pdf": "b25b6aab0cc932b6266e374eb6f844fdec3d743fca6578b205c318914c74875d",
+    "docs/design/xl430/generated/architecture.png": "00105edd3b0afda0213d8d27d895c5d38582fe222ef5eacdcd8ab5b1c55e27ec",
+    "docs/design/xl430/generated/envelope.pdf": "2c2b59fa75cb68dcb69c7c338728a45b03b20827f2e6c56f13d426a676548d09",
+    "docs/design/xl430/generated/envelope.png": "2933c727ad70b6b074119b8411bf585881150aa7ea655e47a6b69a742ff58545",
+    "docs/design/xl430/generated/keyframe-contact.png": "d80f08fa9a8daca89386a12119eb1b12deeb27e8cdf88e8e990404fda5626154",
+    "docs/design/xl430/generated/keyframe-fault.png": "074ff8d061e66921b7d274abe801353704e13d5e322d73ba4153ede433fdeddc",
+    "docs/design/xl430/generated/response.pdf": "3c8e3c483f002801f0f68e71b4488d91dec2c8407e6e2a04a74be5416e94ddf7",
+    "docs/design/xl430/generated/response.png": "489b37586d37dedf065b0c8a19a0d4b7bbd9d5aff1e1543c4b7ba370d862dab3",
+    "docs/design/xl430/generated/symmetry.pdf": "112b30d4d0394ba25dfd76cefbd895d0bc7dbbbb5dabb73c6ac79f842ed421bd",
+    "docs/design/xl430/generated/symmetry.png": "bff2fdd0ee1c725db54ecebe2440472f3ad18d6aa31e0f5882973a44cff028c6",
+    "docs/design/xl430/mechanism-notes.md": "12f35d541bbcfbedfa3db2068097ae53c7b95235893d902e70057d7d19a94974",
+    "docs/design/xl430/protocol.py": "ac4c273d7ecfd1e4186b71649e818d3c05daa11fb082355d9f45f6026eb1377b",
+    "docs/design/xl430/review.md": "afc5a56c0c1f082679301596d749e0aac667574a90c6d3fc0d9779dfd02bfe9d",
+    "docs/design/xl430/sources.md": "da9ff5e14b1f6bc8d2c3722aff8b6915716c905aff89f2209f88bfc598cafd59",
+    "docs/design/xl430/study.py": "9182f14b009234672d132fe829fd411dcf921de9f8d895af792110b2b834b963",
+    "docs/design/xl430/test_protocol.py": "99005b3327a47bca9e4a2016183b05afda3c0d1c316fd657ea30d64c1737d6d6",
+    "docs/design/xl430/test_study.py": "f457736505009d5ea200fcbf2cab447509f08461c40d33e522e936d9052a219f",
+    "docs/hardware/01_circuit.rst": "21e932ff9ad8976f0fc83352a94038f56132fb5904f3afebd36b3a2741aa7711",
+    "docs/hardware/02_mechanical.md": "477602d742e83188036361882e609838f8190201352967ed7c4b45a77293dbe2",
+    "docs/index.md": "0c1ba782ce972d3fc128e03b9eac55d3d8c7bba4bda24c506cbe52e13a2d6ea9",
+    "docs/quick_start/01_pcba.rst": "25a1fb88d7e84c0adc12d1ab0a78a1bb19e248e6ac29a149b4d98b3d671eb62b",
+    "docs/quick_start/02_3d_print.rst": "a4dc9ceef6c33e742bbda465d5be819115903a6eda1adf045dc3d1d5d835ed0f",
+    "docs/quick_start/03_flash_firmware.rst": "103a66082013b862bcc5f7feeb699ce04a9607ff747bd8a158444de204d9ea07",
+    "docs/quick_start/04_assemble_glove.rst": "273705dd505219b4637d23f26900f29e4e73c6ac0afd6847546a64201ea87435",
+    "docs/quick_start/05_make_it_move.rst": "b14996eac9b18a3d0abb5fa0888d7f852683a43056948b041a60f0b51380a52e"
+  },
+  "existing_pdf_sha256": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b",
+  "tex_environment": {
+    "normal_probe_paths": {
+      "xelatex.fmt": "",
+      "fontspec.sty": ""
+    },
+    "normal_probe_exit_codes": {
+      "xelatex.fmt": 1,
+      "fontspec.sty": 1
+    },
+    "fallback_used": true,
+    "reason": "Normal format/package discovery failed; the two known distribution trees exist",
+    "environment_overrides": {
+      "TEXMF": "{/usr/share/texmf,/usr/share/texlive/texmf-dist}",
+      "FONTCONFIG_FILE": "/etc/fonts/fonts.conf"
+    },
+    "scope": "XeLaTeX subprocesses only; no HOME or system configuration changes",
+    "format": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/formats/xelatex.fmt",
+    "format_sha256": "1410fe5cc04497c58eb77c59aabc467f29a1fff27110d9282a5e4b4ea5c8f131"
+  },
+  "latex_passes": [
+    {
+      "pass": 1,
+      "exit_code": 0,
+      "log": "logs/xelatex-pass-1.log",
+      "log_sha256": "315dc9d3086530e8951a44b1a34150cf1b86bd3d2b52b93c3d42494ec784b732",
+      "diagnostics": []
+    },
+    {
+      "pass": 2,
+      "exit_code": 0,
+      "log": "logs/xelatex-pass-2.log",
+      "log_sha256": "93a1753e5f4f5aa89a378119dfdb5bf456faed43dfdfcad05eda4c0cff4d22d4",
+      "diagnostics": []
+    }
+  ],
+  "candidate": {
+    "pdf": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/docs-written/model.pdf",
+    "pdf_sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+    "pages": 18,
+    "text": "candidate/text.txt",
+    "text_sha256": "df5497b06ea7acc0fc22da188c585bc8abe63a18081c9c95ebd1457f9dbac55d",
+    "render_dpi": 85,
+    "images": [
+      {
+        "page": 1,
+        "path": "candidate/page-01.png",
+        "sha256": "1401ec52576d97ee484ac05ecb409fc31537ec3b6b0bac125fea99f7ecee6fd2",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 2,
+        "path": "candidate/page-02.png",
+        "sha256": "ab752b4e2360774dff6c3c5f181aa22778b50afab4f017d80c44c6776ff2a0d1",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 3,
+        "path": "candidate/page-03.png",
+        "sha256": "94ada550578c8d5d039bbec9d8a1c96a4c53f8ed0b57e3d744322ac1526eef21",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 4,
+        "path": "candidate/page-04.png",
+        "sha256": "2dd0fd7cb91e71aa042f209be889aa949a9dbb0ec05a0239e3c3644acd8bfa16",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 5,
+        "path": "candidate/page-05.png",
+        "sha256": "162645e182c28539ade1d28516570822701e248f436ac26b763e68f64d58eaa5",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 6,
+        "path": "candidate/page-06.png",
+        "sha256": "65db4450a415c01d5f6373e35dc7f9993c0f9a25809117818f93261d8bda756e",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 7,
+        "path": "candidate/page-07.png",
+        "sha256": "b36230624d2cd5488c114c7bdca73d38299b4f23bd614e9ceeb040d8c1248370",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 8,
+        "path": "candidate/page-08.png",
+        "sha256": "8032535e593cef62f8dc0211b237779349eecb486388a7933002845ad9ffa145",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 9,
+        "path": "candidate/page-09.png",
+        "sha256": "927fb1d8e8a2c2211e33875501bbdf5c8a6514e5066e0e4c2c5b4c2a84a4de42",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 10,
+        "path": "candidate/page-10.png",
+        "sha256": "ba2f7f2e8068de257c1ddc350f19370400d0b586967577b6ee632829b0f53786",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 11,
+        "path": "candidate/page-11.png",
+        "sha256": "af7ad819b822c1cb53f506aca64325fa40d8b09dce703cd5c58d137c6f1246e2",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 12,
+        "path": "candidate/page-12.png",
+        "sha256": "1780a7698ab59a55c37fd996ad98ac1943b30e2d2f7a2d5254f0a1b72914011b",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 13,
+        "path": "candidate/page-13.png",
+        "sha256": "6d1a41c12eb7f7ab2c069f22bc7a1255d9a647fc82c0dc1e20e9d96e7ea63d1b",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 14,
+        "path": "candidate/page-14.png",
+        "sha256": "15df005c21bc12369ed4fe5c6e7cdb6e0cf53677f1a577873eba20b634e08177",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 15,
+        "path": "candidate/page-15.png",
+        "sha256": "72e51336f9ca97fb817f2b64c0b5c2856dec3e2238cc8f873c27d1ae927b5d6c",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 16,
+        "path": "candidate/page-16.png",
+        "sha256": "8063f9eea14cf9cffdb2efc49fe0d47f995664bffbfdc0cfb62c06fcacb5dc63",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 17,
+        "path": "candidate/page-17.png",
+        "sha256": "ebd1c8844dcff0fdee36f310148c92e07abd52d83119c504b3bc7bb20bc08afd",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 18,
+        "path": "candidate/page-18.png",
+        "sha256": "a6f9862fb4b5c4e69029a5ea87f2042aceda25cf6ea6da2d64ea5f88e45a4c01",
+        "width": 703,
+        "height": 994
+      }
+    ]
+  },
+  "existing": {
+    "pdf": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf",
+    "pdf_sha256": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b",
+    "pages": 10,
+    "text": "existing/text.txt",
+    "text_sha256": "a840b3e44b966e7165e852d9ee144da06f792d7169bc8f3eca7ccfadef09c372",
+    "render_dpi": 85,
+    "images": [
+      {
+        "page": 1,
+        "path": "existing/page-01.png",
+        "sha256": "1401ec52576d97ee484ac05ecb409fc31537ec3b6b0bac125fea99f7ecee6fd2",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 2,
+        "path": "existing/page-02.png",
+        "sha256": "ab752b4e2360774dff6c3c5f181aa22778b50afab4f017d80c44c6776ff2a0d1",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 3,
+        "path": "existing/page-03.png",
+        "sha256": "94ada550578c8d5d039bbec9d8a1c96a4c53f8ed0b57e3d744322ac1526eef21",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 4,
+        "path": "existing/page-04.png",
+        "sha256": "2dd0fd7cb91e71aa042f209be889aa949a9dbb0ec05a0239e3c3644acd8bfa16",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 5,
+        "path": "existing/page-05.png",
+        "sha256": "162645e182c28539ade1d28516570822701e248f436ac26b763e68f64d58eaa5",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 6,
+        "path": "existing/page-06.png",
+        "sha256": "65db4450a415c01d5f6373e35dc7f9993c0f9a25809117818f93261d8bda756e",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 7,
+        "path": "existing/page-07.png",
+        "sha256": "b36230624d2cd5488c114c7bdca73d38299b4f23bd614e9ceeb040d8c1248370",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 8,
+        "path": "existing/page-08.png",
+        "sha256": "8032535e593cef62f8dc0211b237779349eecb486388a7933002845ad9ffa145",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 9,
+        "path": "existing/page-09.png",
+        "sha256": "927fb1d8e8a2c2211e33875501bbdf5c8a6514e5066e0e4c2c5b4c2a84a4de42",
+        "width": 703,
+        "height": 994
+      },
+      {
+        "page": 10,
+        "path": "existing/page-10.png",
+        "sha256": "ba2f7f2e8068de257c1ddc350f19370400d0b586967577b6ee632829b0f53786",
+        "width": 703,
+        "height": 994
+      }
+    ]
+  },
+  "comparison": {
+    "pdf_bytes_equal": false,
+    "page_count_equal": false,
+    "text_equal": false,
+    "all_page_pngs_equal": false,
+    "pages": [
+      {
+        "page": 1,
+        "equal": true
+      },
+      {
+        "page": 2,
+        "equal": true
+      },
+      {
+        "page": 3,
+        "equal": true
+      },
+      {
+        "page": 4,
+        "equal": true
+      },
+      {
+        "page": 5,
+        "equal": true
+      },
+      {
+        "page": 6,
+        "equal": true
+      },
+      {
+        "page": 7,
+        "equal": true
+      },
+      {
+        "page": 8,
+        "equal": true
+      },
+      {
+        "page": 9,
+        "equal": true
+      },
+      {
+        "page": 10,
+        "equal": true
+      },
+      {
+        "page": 11,
+        "equal": false
+      },
+      {
+        "page": 12,
+        "equal": false
+      },
+      {
+        "page": 13,
+        "equal": false
+      },
+      {
+        "page": 14,
+        "equal": false
+      },
+      {
+        "page": 15,
+        "equal": false
+      },
+      {
+        "page": 16,
+        "equal": false
+      },
+      {
+        "page": 17,
+        "equal": false
+      },
+      {
+        "page": 18,
+        "equal": false
+      }
+    ],
+    "accepted": false
+  },
+  "sphinx": {
+    "exit_code": 0,
+    "warnings_are_errors": true,
+    "html": "html",
+    "pdf_at_build_sha256": "2d9e2c1be5d3a24ea25b18fd0dd5f022a0c7a66bbfe4e98dd8bfe5b4ef25ce0b"
+  },
+  "sources_changed_during_check": [],
+  "pdf_updated": true,
+  "published_pdf_sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+  "finished_at": "2026-12-19T06:20:30.493730+00:00"
+}

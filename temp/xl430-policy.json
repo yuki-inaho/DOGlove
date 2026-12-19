@@ -47,7 +47,9 @@
     "xl430-media",
     "xl430-docs",
     "xl430-remote",
-    "xl430-cad"
+    "xl430-cad",
+    "xl430-cad-contract",
+    "xl430-integrated"
   ],
   "not_before": null,
   "not_before_instruction_ref": null,
@@ -70,7 +72,9 @@
       "required_check_ids": [
         "xl430-media",
         "xl430-docs",
-        "xl430-cad"
+        "xl430-cad",
+        "xl430-cad-contract",
+        "xl430-integrated"
       ],
       "basis_evidence": [
         {
