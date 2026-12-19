@@ -1,0 +1,30 @@
+{
+  "fingers": [
+    "thumb",
+    "ring"
+  ],
+  "physical_ids": [
+    0,
+    3
+  ],
+  "bus_ids": [
+    10,
+    13
+  ],
+  "pitch": 48.0,
+  "motor_w": 28.5,
+  "motor_d": 34.0,
+  "motor_h": 46.5,
+  "axis_top": 11.25,
+  "horn_r": 10.25,
+  "front_horn": 3.9,
+  "rear_horn": 3.0,
+  "drum_r": 16.0,
+  "drum_depth": 12.0,
+  "drum_gap": 2.0,
+  "cable_depth": 20.0,
+  "cable_gap": 2.0,
+  "base_t": 4.0,
+  "under_gap": 2.0,
+  "edge": 8.0
+}

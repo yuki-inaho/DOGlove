@@ -1,0 +1,48 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-lean",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "docs/design/xl430/check_lean.py",
+    "--lean",
+    "/workspace/scratch/5155fb5a1459/toolchains/lean-4.19.0-linux/bin/lean"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:15:46.971297+00:00",
+  "finished_at_utc": "2026-12-19T06:15:50.662773+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/lean-01.json.stdout.log",
+    "bytes": 8054,
+    "sha256": "a4ae4d6ab9a23f0b90b93e374e23d2e8229c4b5b4296f3cb11703dd306038ccf"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/lean-01.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/XL430.lean",
+      "bytes": 14593,
+      "sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/check_lean.py",
+      "bytes": 11793,
+      "sha256": "f4c8f394573e94c46a427575f524b3ae70c804aa9b2a96a8a608ea22777746a3"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

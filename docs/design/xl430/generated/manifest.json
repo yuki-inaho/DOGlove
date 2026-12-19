@@ -1,0 +1,32 @@
+{
+  "basis": "synthetic_not_measured",
+  "source_config_sha256": "ef29c4ae6d56dec50ab40c77f0c3e1b9281e00792c461edeb9b5333ee7499920",
+  "study_sha256": "9182f14b009234672d132fe829fd411dcf921de9f8d895af792110b2b834b963",
+  "generator_sha256": "971aae01723e40ac450ddb1354ba8e53bf761a856e923e4625ea04ddc6244d94",
+  "integration_hz": 1200,
+  "controller_hz_target_unverified_on_hardware": 100,
+  "video_fps": 24,
+  "video_frames": 337,
+  "focus": "index",
+  "selected_names": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+  ],
+  "csv_rows": 3370,
+  "csv_sha256": "70e157f062b383f55fab129db55de7b1ff601c87a32194c7d6340c12657670a6",
+  "max_mirror_torque_difference_nm": 0.0,
+  "max_asymmetric_torque_difference_nm": 0.04000000000000004,
+  "first_fault_s": 13.0,
+  "final_residual_torque_nm": -0.05671306539804032,
+  "video_sha256": "6a61a32088837f94e087919272ebaa9f2860e4571f88cd66b0fe72e9e3527d05",
+  "limits": [
+    "prescribed motion, not human dynamics",
+    "synthetic first-order position lag",
+    "ideal upstream slip limiter",
+    "fault freezes shaft as counterexample",
+    "not a passivity, stability or performance proof"
+  ]
+}

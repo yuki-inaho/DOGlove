@@ -1,0 +1,83 @@
+{
+  "schema": "completion-policy/1",
+  "task_id": "xl430-hand-design",
+  "required_dod_ids": [
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5",
+    "DOD-6",
+    "DOD-7",
+    "DOD-8"
+  ],
+  "required_artifacts": [
+    {
+      "id": "design",
+      "path": "docs/design/xl430/README.md"
+    },
+    {
+      "id": "sources",
+      "path": "docs/design/xl430/sources.md"
+    },
+    {
+      "id": "theory",
+      "path": "docs/design/model.pdf"
+    },
+    {
+      "id": "formal",
+      "path": "docs/design/XL430.lean"
+    },
+    {
+      "id": "movie",
+      "path": "docs/design/xl430/demo.mp4"
+    },
+    {
+      "id": "review",
+      "path": "docs/design/xl430/review.md"
+    },
+    {
+      "id": "cad",
+      "path": "docs/design/xl430/cad/layout-1.step"
+    }
+  ],
+  "required_checks": [
+    "xl430-numerical",
+    "xl430-lean",
+    "xl430-media",
+    "xl430-docs",
+    "xl430-remote",
+    "xl430-cad"
+  ],
+  "not_before": null,
+  "not_before_instruction_ref": null,
+  "required_execution_items": [
+    {
+      "id": "numerical-design",
+      "required_check_ids": [
+        "xl430-numerical",
+        "xl430-lean"
+      ],
+      "basis_evidence": [
+        {
+          "path": "temp/xl430-policy-v1.json",
+          "sha256": "f5cd78d53af93f0e6d46d7133b8440c1edeec41b8ff07ed3a22eb3c9b75f2f4f"
+        }
+      ]
+    },
+    {
+      "id": "visual-deliverables",
+      "required_check_ids": [
+        "xl430-media",
+        "xl430-docs",
+        "xl430-cad"
+      ],
+      "basis_evidence": [
+        {
+          "path": "temp/xl430-policy-v1.json",
+          "sha256": "f5cd78d53af93f0e6d46d7133b8440c1edeec41b8ff07ed3a22eb3c9b75f2f4f"
+        }
+      ]
+    }
+  ]
+}

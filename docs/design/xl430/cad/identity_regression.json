@@ -1,0 +1,21 @@
+{
+  "finding": "CAD-local motor_ids [1,4] and little did not match either study physical_id or bus_id and pinky",
+  "remedy": "Read both identity fields and names from the study config; no local renumbering",
+  "reverse_selection": [
+    "ring",
+    "thumb"
+  ],
+  "expected_selected": [
+    {
+      "name": "thumb",
+      "physical_id": 0,
+      "bus_id": 10
+    },
+    {
+      "name": "ring",
+      "physical_id": 3,
+      "bus_id": 13
+    }
+  ],
+  "preflight_result": "PASS"
+}

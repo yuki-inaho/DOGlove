@@ -1,0 +1,33 @@
+{
+  "commands": [
+    {"command":"parameters.add","params":{"name":"effective_r","expression":"12 mm","comment":"Design value: cord centre radius; verify actual wrap radius."}},
+    {"command":"parameters.add","params":{"name":"cord_d","expression":"0.6 mm","comment":"Design cord diameter; measure the loaded cord."}},
+    {"command":"parameters.add","params":{"name":"groove_r","expression":"effective_r-cord_d/2"}},
+    {"command":"parameters.add","params":{"name":"flange_r","expression":"15 mm"}},
+    {"command":"parameters.add","params":{"name":"thickness","expression":"8 mm"}},
+    {"command":"parameters.add","params":{"name":"groove_width","expression":"1 mm"}},
+    {"command":"parameters.add","params":{"name":"groove_z1","expression":"2.5 mm"}},
+    {"command":"parameters.add","params":{"name":"groove_z2","expression":"5.5 mm"}},
+    {"command":"parameters.add","params":{"name":"pcd_r","expression":"8 mm","comment":"Official new XL430 horn PCD16; no manufacturing tolerances provided."}},
+    {"command":"parameters.add","params":{"name":"bolt_d","expression":"2.2 mm","comment":"Proposed M2 clearance hole; not a factory horn hole."}},
+    {"command":"parameters.add","params":{"name":"centre_d","expression":"8.4 mm","comment":"Proposed clearance; check the actual centre screw/tool envelope."}},
+    {"command":"solid.cylinder","params":{"radius":"flange_r","height":"thickness","base":[0,0,0],"operation":"new","name":"DrumStock","body_name":"Drum"}},
+    {"command":"sketch.create","params":{"plane":"XY","offset":"groove_z1-groove_width/2","name":"GrooveOneSketch"}},
+    {"command":"sketch.draw.dimensioned","params":{"command":"sketch.circle.center","params":{"center":[0,0],"radius":16},"dimensions":{"radius":"flange_r+1 mm"}}},
+    {"command":"sketch.draw.dimensioned","params":{"command":"sketch.circle.center","params":{"center":[0,0],"radius":11.7},"dimensions":{"radius":"groove_r"}}},
+    {"command":"sketch.finish","params":{}},
+    {"command":"solid.extrude","params":{"sketch":"GrooveOneSketch","distance":"groove_width","operation":"cut","targets":["Drum"],"name":"GrooveOne"}},
+    {"command":"sketch.create","params":{"plane":"XY","offset":"groove_z2-groove_width/2","name":"GrooveTwoSketch"}},
+    {"command":"sketch.draw.dimensioned","params":{"command":"sketch.circle.center","params":{"center":[0,0],"radius":16},"dimensions":{"radius":"flange_r+1 mm"}}},
+    {"command":"sketch.draw.dimensioned","params":{"command":"sketch.circle.center","params":{"center":[0,0],"radius":11.7},"dimensions":{"radius":"groove_r"}}},
+    {"command":"sketch.finish","params":{}},
+    {"command":"solid.extrude","params":{"sketch":"GrooveTwoSketch","distance":"groove_width","operation":"cut","targets":["Drum"],"name":"GrooveTwo"}},
+    {"command":"solid.hole","params":{"position":[0,0,"thickness"],"diameter":"centre_d","name":"CentreClearance"}},
+    {"command":"solid.hole","params":{"position":["pcd_r",0,"thickness"],"diameter":"bolt_d","name":"BoltEast"}},
+    {"command":"solid.hole","params":{"position":[0,"pcd_r","thickness"],"diameter":"bolt_d","name":"BoltNorth"}},
+    {"command":"solid.hole","params":{"position":["-pcd_r",0,"thickness"],"diameter":"bolt_d","name":"BoltWest"}},
+    {"command":"solid.hole","params":{"position":[0,"-pcd_r","thickness"],"diameter":"bolt_d","name":"BoltSouth"}},
+    {"command":"appearance.assign","params":{"bodies":["Drum"],"color":"#ca7a36"}},
+    {"command":"document.inspect","params":{"measure":true,"sketch_counts":true}}
+  ]
+}

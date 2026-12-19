@@ -1,0 +1,460 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 19348.000000000004,
+      "bbox": {
+        "max": [
+          48.0,
+          50.0,
+          4.0
+        ],
+        "min": [
+          -48.0,
+          -42.900000000000006,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        0.0,
+        3.549999999999997,
+        2.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 46.01894400000001,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "BaseConcept",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 35673.600000000006
+    },
+    {
+      "area_mm2": 7750.5,
+      "bbox": {
+        "max": [
+          -9.75,
+          17.0,
+          52.5
+        ],
+        "min": [
+          -38.25,
+          -17.0,
+          6.0
+        ]
+      },
+      "center_of_mass": [
+        -23.999999999999996,
+        -6.285658299188297e-16,
+        29.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 58.125464999999984,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "thumb_phys0_bus10_Case",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 45058.499999999985
+    },
+    {
+      "area_mm2": 911.2974889900594,
+      "bbox": {
+        "max": [
+          -13.749999999999998,
+          -17.0,
+          51.50000000000001
+        ],
+        "min": [
+          -34.25,
+          -20.900000000000002,
+          30.999999999999996
+        ]
+      },
+      "center_of_mass": [
+        -24.0,
+        -18.95,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 1.6605498617620889,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "thumb_phys0_bus10_FrontHorn",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 1287.2479548543324
+    },
+    {
+      "area_mm2": 853.3351045313278,
+      "bbox": {
+        "max": [
+          -13.749999999999998,
+          20.0,
+          51.50000000000001
+        ],
+        "min": [
+          -34.25,
+          17.0,
+          30.999999999999996
+        ]
+      },
+      "center_of_mass": [
+        -24.0,
+        18.5,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 1.2773460475092997,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "thumb_phys0_bus10_RearHorn",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 990.1907345033331
+    },
+    {
+      "area_mm2": 2814.867017616456,
+      "bbox": {
+        "max": [
+          -7.999999999999999,
+          -22.899999999999995,
+          57.25000000000001
+        ],
+        "min": [
+          -40.00000000000001,
+          -34.900000000000006,
+          25.249999999999996
+        ]
+      },
+      "center_of_mass": [
+        -24.000000000000004,
+        -28.900000000000002,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 12.449754695057937,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "thumb_phys0_bus10_DrumSpace",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 9650.972631827857
+    },
+    {
+      "area_mm2": 5650.5,
+      "bbox": {
+        "max": [
+          -9.75,
+          42.0,
+          52.5
+        ],
+        "min": [
+          -38.25,
+          22.0,
+          6.0
+        ]
+      },
+      "center_of_mass": [
+        -24.0,
+        32.0,
+        29.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 34.19145,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "thumb_phys0_bus10_CableSpace",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 26505.0
+    },
+    {
+      "area_mm2": 7750.5,
+      "bbox": {
+        "max": [
+          38.25,
+          17.0,
+          52.5
+        ],
+        "min": [
+          9.75,
+          -17.0,
+          6.0
+        ]
+      },
+      "center_of_mass": [
+        24.0,
+        -6.285658299188298e-16,
+        29.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 58.125465000000005,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "ring_phys3_bus13_Case",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 45058.5
+    },
+    {
+      "area_mm2": 911.2974889900594,
+      "bbox": {
+        "max": [
+          34.25,
+          -17.0,
+          51.50000000000001
+        ],
+        "min": [
+          13.749999999999998,
+          -20.900000000000002,
+          30.999999999999996
+        ]
+      },
+      "center_of_mass": [
+        24.0,
+        -18.95,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 1.6605498617620893,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "ring_phys3_bus13_FrontHorn",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 1287.2479548543326
+    },
+    {
+      "area_mm2": 853.3351045313278,
+      "bbox": {
+        "max": [
+          34.25,
+          20.000000000000004,
+          51.50000000000001
+        ],
+        "min": [
+          13.749999999999998,
+          17.0,
+          30.999999999999996
+        ]
+      },
+      "center_of_mass": [
+        24.0,
+        18.5,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 1.2773460475093,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "ring_phys3_bus13_RearHorn",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 990.1907345033334
+    },
+    {
+      "area_mm2": 2814.867017616456,
+      "bbox": {
+        "max": [
+          40.00000000000001,
+          -22.899999999999995,
+          57.25000000000001
+        ],
+        "min": [
+          7.999999999999991,
+          -34.900000000000006,
+          25.249999999999993
+        ]
+      },
+      "center_of_mass": [
+        23.999999999999996,
+        -28.900000000000002,
+        41.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 12.44975469505794,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "ring_phys3_bus13_DrumSpace",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 9650.97263182786
+    },
+    {
+      "area_mm2": 5650.5,
+      "bbox": {
+        "max": [
+          38.25,
+          42.0,
+          52.5
+        ],
+        "min": [
+          9.75,
+          22.0,
+          6.0
+        ]
+      },
+      "center_of_mass": [
+        24.0,
+        32.0,
+        29.25
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 12,
+      "face_types": {
+        "plane": 6
+      },
+      "faces": 6,
+      "kernel": {
+        "edges": 12,
+        "faces": 6,
+        "shells": 1,
+        "vertices": 8
+      },
+      "mass_g": 34.19145,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "ring_phys3_bus13_CableSpace",
+      "notes": [],
+      "vertices": 8,
+      "volume_mm3": 26505.0
+    }
+  ],
+  "body_count": 11,
+  "total": {
+    "area_mm2": 55308.999222275685,
+    "edges": 78,
+    "faces": 48,
+    "mass_g": 261.4280752086587,
+    "open_bodies_skipped": 0,
+    "vertices": 52,
+    "volume_mm3": 202657.42264237104
+  }
+}

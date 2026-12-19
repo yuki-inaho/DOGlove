@@ -1,0 +1,38 @@
+{
+  "review_date_jst": "2026-12-19",
+  "reviewer": "xl430_research",
+  "automated_geometry_report": "generated/verification.json",
+  "checks": [
+    "Two drum grooves and five holes visible",
+    "One, two, and five separate motor allocations visible",
+    "Blue cases, orange drum allocation, green wiring allocation, and base visible",
+    "No black-only output in final PNGs"
+  ],
+  "limitations": [
+    "Snapshots establish appearance only; STEP measurements establish nominal geometry",
+    "No manufactured sample, load test, or wearable safety validation"
+  ],
+  "images": [
+    {
+      "path": "generated/drum.png",
+      "sha256": "a32a9c93844ceae02a131bb1650aae0ad96911892b473bcf6fc00aa21691b851",
+      "visual_review": "PASS"
+    },
+    {
+      "path": "generated/layout_1.png",
+      "sha256": "28cbf866417ab43567aec651261e7c05ad04ef6096bf98e9915306c2ead65735",
+      "visual_review": "PASS"
+    },
+    {
+      "path": "generated/layout_2.png",
+      "sha256": "3ec1d8028a4d348ec21a5c1d7db708579b4755a1d9a85593a6474268bdc70721",
+      "visual_review": "PASS"
+    },
+    {
+      "path": "generated/layout_5.png",
+      "sha256": "805584564d602692f45ecc5ef8cebbd6f7cfada53a310796c0347adabcc45f3b",
+      "visual_review": "PASS"
+    }
+  ],
+  "identity_alignment": "Rebuilt using study physical_id and bus_id; names are preserved in STEP/SC. Numerical IDs do not alter shapes."
+}

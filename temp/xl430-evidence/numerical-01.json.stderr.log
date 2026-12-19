@@ -1,0 +1,41 @@
+test_alert_is_never_silently_accepted (test_protocol.ProtocolTests.test_alert_is_never_silently_accepted) ... ok
+test_firmware_dependent_startup_register (test_protocol.ProtocolTests.test_firmware_dependent_startup_register) ... ok
+test_initialization_remains_disabled_and_zero (test_protocol.ProtocolTests.test_initialization_remains_disabled_and_zero) ... ok
+test_latched_watchdog_is_cleared_before_any_goal_write (test_protocol.ProtocolTests.test_latched_watchdog_is_cleared_before_any_goal_write) ... ok
+test_present_load_is_not_current_or_torque (test_protocol.ProtocolTests.test_present_load_is_not_current_or_torque) ... ok
+test_requires_valid_measured_position_and_limits (test_protocol.ProtocolTests.test_requires_valid_measured_position_and_limits) ... ok
+test_serial_budget_is_lower_bound (test_protocol.ProtocolTests.test_serial_budget_is_lower_bound) ... ok
+test_signed_boundary_values (test_protocol.ProtocolTests.test_signed_boundary_values) ... ok
+test_unsupported_mode_and_wrong_model_rejected (test_protocol.ProtocolTests.test_unsupported_mode_and_wrong_model_rejected) ... ok
+test_voltage_address_and_mode_width (test_protocol.ProtocolTests.test_voltage_address_and_mode_width) ... ok
+test_watchdog_fault_is_not_a_negative_duration (test_protocol.ProtocolTests.test_watchdog_fault_is_not_a_negative_duration) ... ok
+test_all_31_subsets_preserve_physical_ids (test_study.DesignTests.test_all_31_subsets_preserve_physical_ids) ... ok
+test_angle_ratio_and_torque_ratio_are_reciprocal (test_study.DesignTests.test_angle_ratio_and_torque_ratio_are_reciprocal) ... ok
+test_duplicate_identity_rejected_by_loader (test_study.DesignTests.test_duplicate_identity_rejected_by_loader) ... ok
+test_exact_soft_boundary_is_allowed_but_dynamic_margin_is_needed (test_study.DesignTests.test_exact_soft_boundary_is_allowed_but_dynamic_margin_is_needed) ... ok
+test_free_passive_axis_prevents_exact_normal_force (test_study.DesignTests.test_free_passive_axis_prevents_exact_normal_force) ... ok
+test_fresh_sensor_does_not_validate_a_stale_target (test_study.DesignTests.test_fresh_sensor_does_not_validate_a_stale_target) ... ok
+test_independent_finger_names_and_motor_parameters (test_study.DesignTests.test_independent_finger_names_and_motor_parameters) ... ok
+test_independent_sizing_numbers (test_study.DesignTests.test_independent_sizing_numbers) ... ok
+test_invalid_observation_holds_goal_and_requests_fault (test_study.DesignTests.test_invalid_observation_holds_goal_and_requests_fault) ... ok
+test_invalid_selection_rejected (test_study.DesignTests.test_invalid_selection_rejected) ... ok
+test_joint_motor_and_spring_angles_are_not_interchangeable (test_study.DesignTests.test_joint_motor_and_spring_angles_are_not_interchangeable) ... ok
+test_limiter_allowance_and_low_spring_counterexample (test_study.DesignTests.test_limiter_allowance_and_low_spring_counterexample) ... ok
+test_nonfinite_parameters_rejected (test_study.DesignTests.test_nonfinite_parameters_rejected) ... ok
+test_prescribed_motion_respects_design_joint_range_and_speed (test_study.DesignTests.test_prescribed_motion_respects_design_joint_range_and_speed) ... ok
+test_rejected_torque_rate_uses_up_the_motor_speed_margin (test_study.DesignTests.test_rejected_torque_rate_uses_up_the_motor_speed_margin) ... ok
+test_sensor_zero_and_sign_roundtrip (test_study.DesignTests.test_sensor_zero_and_sign_roundtrip) ... ok
+test_unsupported_mode_and_estimated_load_rejected (test_study.DesignTests.test_unsupported_mode_and_estimated_load_rejected) ... ok
+test_asymmetric_output_limit_breaks_force_symmetry (test_study.SimulationTests.test_asymmetric_output_limit_breaks_force_symmetry) ... ok
+test_csv_preserves_numeric_values_and_identity (test_study.SimulationTests.test_csv_preserves_numeric_values_and_identity) ... ok
+test_fault_does_not_imply_zero_physical_torque (test_study.SimulationTests.test_fault_does_not_imply_zero_physical_torque) ... ok
+test_five_fingers_and_mirror_are_numerically_correspondent (test_study.SimulationTests.test_five_fingers_and_mirror_are_numerically_correspondent) ... ok
+test_integration_control_and_video_clocks_are_distinct (test_study.SimulationTests.test_integration_control_and_video_clocks_are_distinct) ... ok
+test_motor_speed_change_is_a_real_counterexample (test_study.SimulationTests.test_motor_speed_change_is_a_real_counterexample) ... ok
+test_position_goals_and_torque_slew_fit_configured_limits (test_study.SimulationTests.test_position_goals_and_torque_slew_fit_configured_limits) ... ok
+test_single_and_nonconsecutive_pair_preserve_full_model_result (test_study.SimulationTests.test_single_and_nonconsecutive_pair_preserve_full_model_result) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.853s
+
+OK

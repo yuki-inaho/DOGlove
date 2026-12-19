@@ -38,7 +38,7 @@
     },
     {
       "id": "cad",
-      "path": "docs/design/xl430/cad/layout-1.step"
+      "path": "docs/design/xl430/cad/generated/layout_1.step"
     }
   ],
   "required_checks": [

@@ -210,6 +210,13 @@ theorem reflected_terminal_torque (k : Nat) (zi zj ri rj : Int)
     (k : Int) * (calibratedAngle zi ri di - calibratedAngle zj rj dj) := by
   rw [local_coordinate_preserved, local_coordinate_preserved]
 
+/-- 左右の校正で変形が一致し、同じ剛性を用いるなら2Eも一致します。
+    実機の校正精度は仮定せず、校正済み座標の一致を明示的な前提にします。 -/
+theorem reflected_spring_energy (k : Nat) (s t : State)
+    (sameDeflection : deflection s = deflection t) :
+    twiceEnergy k s = twiceEnergy k t := by
+  simp only [twiceEnergy, sameDeflection]
+
 theorem reflected_joint_power (k : Nat) (s t : State) (v w : Int)
     (inputSame : s.input = t.input) (jointSame : s.joint = t.joint)
     (speedSame : v = w) : torque k s * v = torque k t * w := by
@@ -338,6 +345,7 @@ example : ¬ strokeCoversLimiter 360 250 140000 := by
 
 #print axioms terminal_readings_determine_torque
 #print axioms local_coordinate_preserved
+#print axioms reflected_spring_energy
 #print axioms command_bounds
 #print axioms physical_bound_requires_tracking
 #print axioms motor_angle_is_not_joint_or_force

@@ -1,0 +1,68 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-numerical",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "docs/design/xl430",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:13:00.374498+00:00",
+  "finished_at_utc": "2026-12-19T06:13:02.451876+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/numerical-01.json.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/numerical-01.json.stderr.log",
+    "bytes": 4768,
+    "sha256": "716b596e31083c683f7d37a10a1d54faf8f3406875c747306325aacdbbac427e"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/config.json",
+      "bytes": 2626,
+      "sha256": "ef29c4ae6d56dec50ab40c77f0c3e1b9281e00792c461edeb9b5333ee7499920"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/study.py",
+      "bytes": 25192,
+      "sha256": "9182f14b009234672d132fe829fd411dcf921de9f8d895af792110b2b834b963"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/protocol.py",
+      "bytes": 9234,
+      "sha256": "ac4c273d7ecfd1e4186b71649e818d3c05daa11fb082355d9f45f6026eb1377b"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/test_study.py",
+      "bytes": 14043,
+      "sha256": "f457736505009d5ea200fcbf2cab447509f08461c40d33e522e936d9052a219f"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/test_protocol.py",
+      "bytes": 4391,
+      "sha256": "99005b3327a47bca9e4a2016183b05afda3c0d1c316fd657ea30d64c1737d6d6"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

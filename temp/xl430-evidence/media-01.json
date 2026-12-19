@@ -1,0 +1,53 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-media",
+  "argv": [
+    "uv",
+    "run",
+    "--no-project",
+    "python",
+    "docs/design/xl430/check_media.py",
+    "--source-dir",
+    "docs/design/xl430"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:13:00.436384+00:00",
+  "finished_at_utc": "2026-12-19T06:13:03.068610+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/media-01.json.stdout.log",
+    "bytes": 2771,
+    "sha256": "1519b16f35bd8ebd11064754e92214019b912e62afa2c5cd7755e61edf526dd2"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/media-01.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/demo.mp4",
+      "bytes": 1767913,
+      "sha256": "6a61a32088837f94e087919272ebaa9f2860e4571f88cd66b0fe72e9e3527d05"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/generated/manifest.json",
+      "bytes": 1154,
+      "sha256": "4f6da7cd108e7bc3eb6b1bd4aae2dd1c1dfa06c22c31fd82eb211f0d75f4ffe5"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/check_media.py",
+      "bytes": 10198,
+      "sha256": "9b17cda6b9da53896c4097fd7ebad12055ddc049859fe6b73a8ed066aa02c273"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}

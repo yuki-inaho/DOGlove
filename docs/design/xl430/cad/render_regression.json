@@ -1,0 +1,22 @@
+{
+  "initial_cli_exit_code": 0,
+  "observed_failure": "All-black PNG when allocations use opacity below 1 in this environment",
+  "negative_controls": [
+    {
+      "image": "layout_1.png",
+      "rejected": true,
+      "reason": "Nearly uniform snapshot; visual inspection is required"
+    },
+    {
+      "image": "layout_2.png",
+      "rejected": true,
+      "reason": "Nearly uniform snapshot; visual inspection is required"
+    },
+    {
+      "image": "layout_5.png",
+      "rejected": true,
+      "reason": "Nearly uniform snapshot; visual inspection is required"
+    }
+  ],
+  "remedy": "Opaque color-coded allocations; geometry unchanged"
+}

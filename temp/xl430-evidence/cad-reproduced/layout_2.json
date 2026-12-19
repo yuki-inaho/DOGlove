@@ -1,0 +1,396 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch",
+        "expression": "48.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "motor_w",
+        "expression": "28.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "motor_d",
+        "expression": "34.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "motor_h",
+        "expression": "46.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "axis_top",
+        "expression": "11.25 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "horn_r",
+        "expression": "10.25 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front_horn",
+        "expression": "3.9 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rear_horn",
+        "expression": "3.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "drum_r",
+        "expression": "16.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "drum_depth",
+        "expression": "12.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "drum_gap",
+        "expression": "2.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cable_depth",
+        "expression": "20.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cable_gap",
+        "expression": "2.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_t",
+        "expression": "4.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "under_gap",
+        "expression": "2.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "edge",
+        "expression": "8.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "z0",
+        "expression": "base_t+under_gap"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "axis_z",
+        "expression": "z0+motor_h-axis_top"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "front",
+        "expression": "-motor_d/2-front_horn-drum_gap-drum_depth"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rear",
+        "expression": "motor_d/2+rear_horn+cable_gap+cable_depth"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "1*pitch+max(motor_w,2*drum_r)+2*edge",
+        "width": "rear-front+2*edge",
+        "height": "base_t",
+        "center": [
+          0,
+          "(front+rear)/2",
+          "base_t/2"
+        ],
+        "operation": "new",
+        "body_name": "BaseConcept"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "BaseConcept"
+        ],
+        "color": "#8ba5bb"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "motor_w",
+        "width": "motor_d",
+        "height": "motor_h",
+        "center": [
+          "-0.5*pitch",
+          0,
+          "z0+motor_h/2"
+        ],
+        "operation": "new",
+        "body_name": "thumb_phys0_bus10_Case"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "thumb_phys0_bus10_Case"
+        ],
+        "color": "#34465d"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "horn_r",
+        "height": "front_horn",
+        "base": [
+          "-0.5*pitch",
+          "-motor_d/2",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "thumb_phys0_bus10_FrontHorn"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "horn_r",
+        "height": "rear_horn",
+        "base": [
+          "-0.5*pitch",
+          "motor_d/2",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "thumb_phys0_bus10_RearHorn"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "drum_r",
+        "height": "drum_depth",
+        "base": [
+          "-0.5*pitch",
+          "-motor_d/2-front_horn-drum_gap",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "thumb_phys0_bus10_DrumSpace"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "thumb_phys0_bus10_DrumSpace"
+        ],
+        "color": "#d18b3a"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "motor_w",
+        "width": "cable_depth",
+        "height": "motor_h",
+        "center": [
+          "-0.5*pitch",
+          "motor_d/2+rear_horn+cable_gap+cable_depth/2",
+          "z0+motor_h/2"
+        ],
+        "operation": "new",
+        "body_name": "thumb_phys0_bus10_CableSpace"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "thumb_phys0_bus10_CableSpace"
+        ],
+        "color": "#5aa69d"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "motor_w",
+        "width": "motor_d",
+        "height": "motor_h",
+        "center": [
+          "0.5*pitch",
+          0,
+          "z0+motor_h/2"
+        ],
+        "operation": "new",
+        "body_name": "ring_phys3_bus13_Case"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "ring_phys3_bus13_Case"
+        ],
+        "color": "#34465d"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "horn_r",
+        "height": "front_horn",
+        "base": [
+          "0.5*pitch",
+          "-motor_d/2",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "ring_phys3_bus13_FrontHorn"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "horn_r",
+        "height": "rear_horn",
+        "base": [
+          "0.5*pitch",
+          "motor_d/2",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "ring_phys3_bus13_RearHorn"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": "drum_r",
+        "height": "drum_depth",
+        "base": [
+          "0.5*pitch",
+          "-motor_d/2-front_horn-drum_gap",
+          "axis_z"
+        ],
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "operation": "new",
+        "body_name": "ring_phys3_bus13_DrumSpace"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "ring_phys3_bus13_DrumSpace"
+        ],
+        "color": "#d18b3a"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "motor_w",
+        "width": "cable_depth",
+        "height": "motor_h",
+        "center": [
+          "0.5*pitch",
+          "motor_d/2+rear_horn+cable_gap+cable_depth/2",
+          "z0+motor_h/2"
+        ],
+        "operation": "new",
+        "body_name": "ring_phys3_bus13_CableSpace"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "ring_phys3_bus13_CableSpace"
+        ],
+        "color": "#5aa69d"
+      }
+    }
+  ]
+}
