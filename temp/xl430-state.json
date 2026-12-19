@@ -1,0 +1,272 @@
+{
+  "schema": "completion-state/1",
+  "task_id": "xl430-hand-design",
+  "policy_sha256": "78991b8e725e033415958183ac770422741141c068a5c60bb09df5a16ddc4dc8",
+  "workdoc": {
+    "path": "temp/workdoc_Dec19-2026_xl430_hand.md",
+    "sha256": "90838eac6b7f7c00cd8b66164a23ab1365c6e980384c0bdfb084a05bfce2dccc"
+  },
+  "pending_work": [],
+  "blocking_issues": [],
+  "dod_evidence": {
+    "DOD-1": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "docs/design/xl430/sources.md",
+        "sha256": "da9ff5e14b1f6bc8d2c3722aff8b6915716c905aff89f2209f88bfc598cafd59"
+      }
+    ],
+    "DOD-2": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "temp/xl430-evidence/numerical-01.json",
+        "sha256": "ddd47a463b5f048f1b50abccdbb07959e8edf497ed245d3ab18b7bd6a1e50ab7"
+      }
+    ],
+    "DOD-3": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "temp/xl430-evidence/numerical-01.json",
+        "sha256": "ddd47a463b5f048f1b50abccdbb07959e8edf497ed245d3ab18b7bd6a1e50ab7"
+      },
+      {
+        "path": "temp/xl430-evidence/cad-contract-01.json",
+        "sha256": "2c757c11b8eeaa6c4f84de98457dc5bb7d75cbf3bdf9b84908c690d47998c1f6"
+      }
+    ],
+    "DOD-4": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "temp/xl430-evidence/lean-01.json",
+        "sha256": "eef2acc697852b06f0039d02a476fdf308a5a64025aa91bc9ec089b6d0902761"
+      }
+    ],
+    "DOD-5": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "temp/xl430-evidence/media-01.json",
+        "sha256": "6996e2df23464558aa3bc70ec0e88232f26511f16d3d12327db525e8b84dcb14"
+      },
+      {
+        "path": "temp/xl430-evidence/cad-02.json",
+        "sha256": "9c5941723c44a0216858dc0d7fe65f5572a8d00771b01c1321d76ca63cae496a"
+      },
+      {
+        "path": "temp/xl430-evidence/integrated-01.json",
+        "sha256": "4d178b85252cd834fdb4d6bf7317abcfce89b8040d1fb2a924e964b6ff13a72b"
+      }
+    ],
+    "DOD-6": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "docs/design/xl430/review.md",
+        "sha256": "afc5a56c0c1f082679301596d749e0aac667574a90c6d3fc0d9779dfd02bfe9d"
+      }
+    ],
+    "DOD-7": [
+      {
+        "path": "temp/xl430-evidence/final-design-review.json",
+        "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+      },
+      {
+        "path": "temp/xl430-evidence/integrated-01.json",
+        "sha256": "4d178b85252cd834fdb4d6bf7317abcfce89b8040d1fb2a924e964b6ff13a72b"
+      }
+    ],
+    "DOD-8": [
+      {
+        "path": "temp/xl430-evidence/remote-01.json",
+        "sha256": "3c53f24c7def4c30fc4bef0620d1a01193fe6344a94d73bebb2ec32ae05dc18b"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "design",
+      "path": "docs/design/xl430/README.md",
+      "sha256": "d4c4bdf1c6a844852ddb6df1aba7d359483517957ffe2e1768567bb160c88470",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "path": "docs/design/xl430/sources.md",
+      "sha256": "da9ff5e14b1f6bc8d2c3722aff8b6915716c905aff89f2209f88bfc598cafd59",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "path": "docs/design/model.pdf",
+      "sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "formal",
+      "path": "docs/design/XL430.lean",
+      "sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "movie",
+      "path": "docs/design/xl430/demo.mp4",
+      "sha256": "6a61a32088837f94e087919272ebaa9f2860e4571f88cd66b0fe72e9e3527d05",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "path": "docs/design/xl430/review.md",
+      "sha256": "afc5a56c0c1f082679301596d749e0aac667574a90c6d3fc0d9779dfd02bfe9d",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "cad",
+      "path": "docs/design/xl430/cad/generated/layout_1.step",
+      "sha256": "8942d6ed6f278ce7ba8e3d3baf74172992f57a3007c8721c1314be1f7f1fb19e",
+      "acceptance_status": "accepted",
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "xl430-numerical",
+      "path": "temp/xl430-evidence/numerical-01.json",
+      "sha256": "ddd47a463b5f048f1b50abccdbb07959e8edf497ed245d3ab18b7bd6a1e50ab7"
+    },
+    {
+      "id": "xl430-lean",
+      "path": "temp/xl430-evidence/lean-01.json",
+      "sha256": "eef2acc697852b06f0039d02a476fdf308a5a64025aa91bc9ec089b6d0902761"
+    },
+    {
+      "id": "xl430-media",
+      "path": "temp/xl430-evidence/media-01.json",
+      "sha256": "6996e2df23464558aa3bc70ec0e88232f26511f16d3d12327db525e8b84dcb14"
+    },
+    {
+      "id": "xl430-docs",
+      "path": "temp/xl430-evidence/docs-write-01.json",
+      "sha256": "ddda7d107d19f7b6c8131a26394489f7a2bb4981e702e8f17df7e5f337091fc3"
+    },
+    {
+      "id": "xl430-remote",
+      "path": "temp/xl430-evidence/remote-01.json",
+      "sha256": "3c53f24c7def4c30fc4bef0620d1a01193fe6344a94d73bebb2ec32ae05dc18b"
+    },
+    {
+      "id": "xl430-cad",
+      "path": "temp/xl430-evidence/cad-02.json",
+      "sha256": "9c5941723c44a0216858dc0d7fe65f5572a8d00771b01c1321d76ca63cae496a"
+    },
+    {
+      "id": "xl430-cad-contract",
+      "path": "temp/xl430-evidence/cad-contract-01.json",
+      "sha256": "2c757c11b8eeaa6c4f84de98457dc5bb7d75cbf3bdf9b84908c690d47998c1f6"
+    },
+    {
+      "id": "xl430-integrated",
+      "path": "temp/xl430-evidence/integrated-01.json",
+      "sha256": "4d178b85252cd834fdb4d6bf7317abcfce89b8040d1fb2a924e964b6ff13a72b"
+    }
+  ],
+  "execution_items": [
+    {
+      "id": "numerical-design",
+      "status": "verified",
+      "check_ids": [
+        "xl430-numerical",
+        "xl430-lean"
+      ],
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    },
+    {
+      "id": "visual-deliverables",
+      "status": "verified",
+      "check_ids": [
+        "xl430-media",
+        "xl430-docs",
+        "xl430-cad",
+        "xl430-cad-contract",
+        "xl430-integrated"
+      ],
+      "acceptance_evidence": [
+        {
+          "path": "temp/xl430-evidence/final-design-review.json",
+          "sha256": "ef55dc5ca03cf1620ce1d3761eb417261f334f322a99fa691b76bd7b038b4e09"
+        }
+      ]
+    }
+  ],
+  "control": {
+    "user_instruction": {
+      "intent": "steer",
+      "origin": "human_user_message",
+      "source_ref": "visible-user-message-akihabara-shopping-2026-12-19"
+    },
+    "tool_events": [],
+    "same_action_retry_authorized": false
+  },
+  "scope_note": "Design/computational deliverables only. Manufacturing, motor operation, human use and physical calibration are not executed. The Akihabara shopping question is answered separately in chat."
+}

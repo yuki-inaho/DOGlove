@@ -1,0 +1,49 @@
+{
+  "schema": "completion-decision/1",
+  "task_id": "xl430-hand-design",
+  "evaluated_at": "2026-12-19T06:26:57.703381+00:00",
+  "not_before": null,
+  "decision": "complete",
+  "completion_allowed": true,
+  "halt_required": false,
+  "reason_codes": [],
+  "issues": [],
+  "workdoc": {
+    "work_checks_total": 36,
+    "work_checks_done": 36,
+    "unchecked_work": [],
+    "dod_checks_total": 8,
+    "dod_checks_done": 8,
+    "dod_ids": [
+      "DOD-1",
+      "DOD-2",
+      "DOD-3",
+      "DOD-4",
+      "DOD-5",
+      "DOD-6",
+      "DOD-7",
+      "DOD-8"
+    ],
+    "unchecked_dod": [],
+    "duplicate_dod_ids": [],
+    "unrecognized_dod_checks": []
+  },
+  "cancelled_action_ids": [],
+  "retry_cancelled_action_allowed": false,
+  "permission_blocked_action_ids": [],
+  "permission_retry_authorized_action_ids": [],
+  "required_execution_ids": [
+    "numerical-design",
+    "visual-deliverables"
+  ],
+  "next_action": "Completion checks passed; retain this receipt and report the verified outcome.",
+  "limits": [
+    "This program checks metadata, byte hashes, supplied acceptance records, process exit status and time. It does not prove scientific validity or intercept a model final response.",
+    "Required execution items must be extracted from the original request and complete input inventory before acceptance; this checker cannot discover omitted requirements or prove an input-unavailability explanation.",
+    "Permission rejection is action-scoped metadata, not a new whole-task stop. Explicit human permission must identify the blocked action before retry."
+  ],
+  "policy_sha256": "78991b8e725e033415958183ac770422741141c068a5c60bb09df5a16ddc4dc8",
+  "state_sha256": "7432841dcc02a7485f332a2bbc95387d965df0610e2ef064c7b13d5cae86b44d",
+  "guard_sha256": "11ffe2187aa8349989208425931df9385d03957c6c620705f1af3a28a1a0afa9",
+  "clock_source": "system_utc"
+}

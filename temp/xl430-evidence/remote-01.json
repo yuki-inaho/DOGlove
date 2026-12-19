@@ -1,0 +1,54 @@
+{
+  "schema": "recorded-check/1",
+  "check_id": "xl430-remote",
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json\nfrom pathlib import Path\nroot=Path.cwd()\ndef run(*a):\n p=subprocess.run(a,capture_output=True,text=True,check=True); return p.stdout.strip()\nbranch='design/xl430-haptic-hand'\nrun('git','fetch','origin')\nremote='refs/remotes/origin/'+branch\nhead=run('git','rev-parse',remote)\nserver=run('git','ls-remote','origin','refs/heads/'+branch).split()[0]\nassert head==server\nrun('git','diff','--exit-code',remote,'HEAD')\nrun('git','diff','--exit-code','HEAD')\nprint(json.dumps({'branch':branch,'remote_head':head,'remote_tree':run('git','rev-parse',remote+'^{tree}'),'local_tree':run('git','rev-parse','HEAD^{tree}'),'tracked_content_equal':True,'server_ref_equal':True}))\n"
+  ],
+  "cwd": "/workspace/scratch/5155fb5a1459/DOGlove",
+  "environment_overrides": {},
+  "started_at_utc": "2026-12-19T06:26:02.264491+00:00",
+  "finished_at_utc": "2026-12-19T06:26:13.826416+00:00",
+  "executed": true,
+  "exit_code": 0,
+  "runner_exit_code": 0,
+  "status": "passed",
+  "completion_eligible": true,
+  "timed_out": false,
+  "command_error": null,
+  "stdout": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/remote-01.json.stdout.log",
+    "bytes": 272,
+    "sha256": "3af259a4c412b5c7fc3ed6c470347e5a291dc58eaf3a02103bc48d35070ebc89"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/5155fb5a1459/DOGlove/temp/xl430-evidence/remote-01.json.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/model.pdf",
+      "bytes": 639055,
+      "sha256": "6b61131ff8134591b17b1d88dde278089b44bb60758e84225b3cb97326e75c50"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/README.md",
+      "bytes": 31750,
+      "sha256": "d4c4bdf1c6a844852ddb6df1aba7d359483517957ffe2e1768567bb160c88470"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/XL430.lean",
+      "bytes": 14593,
+      "sha256": "6d2fc42646ffed902e2847219a52fc3b52e3a0a9b6d11d1b9037ae01e58b8c0f"
+    },
+    {
+      "path": "/workspace/scratch/5155fb5a1459/DOGlove/docs/design/xl430/demo.mp4",
+      "bytes": 1767913,
+      "sha256": "6a61a32088837f94e087919272ebaa9f2860e4571f88cd66b0fe72e9e3527d05"
+    }
+  ],
+  "validation_errors": [],
+  "recorder_sha256": "da7428f059117d7ab2d6e2099f99e94384b6bca2c34e7b020e328ba240d1e2b1"
+}
